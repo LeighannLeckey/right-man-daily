@@ -1,7 +1,7 @@
 // Right Man Daily service worker.
 // The page is network-first, so updates show up right away; the cached copy is used only when there's no internet.
 // Icons, the manifest and fonts are cached so the app looks right offline.
-const CACHE = "rmd-v2";
+const CACHE = "rmd-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
