@@ -200,6 +200,7 @@ details.mod summary b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:
 .ncs{display:flex;flex-direction:column;gap:8px;margin-top:12px}.nco{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:0;font:600 16px Inter,sans-serif;text-align:left;cursor:pointer}.nco .ic{width:20px;height:20px;fill:currentColor}.nco[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 .nleg{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:10px 2px 4px}.nleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .wday{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}.wday button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0}.wday button span{height:16px}.wday .ic{width:16px;height:16px;fill:currentColor}.wday button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tile.rel{position:relative}.rdone{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center}.rdone .ic{width:16px;height:16px;fill:currentColor}.tdots{display:flex;gap:6px;margin-top:8px}.tdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.tdot.on{background:var(--acc);border-color:var(--acc);color:var(--on)}.tdot .ic{width:13px;height:13px;fill:currentColor}.todayt{border:2px solid var(--acc)}
 .qsep{border:0;border-top:1px solid var(--line);margin:24px 0 10px}.qlab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0}
 .startc.mini{padding:14px 16px}.startc.mini h2{font-size:22px}.startc.mini .btn{min-height:48px;font-size:17px;margin-top:10px}
 .lookb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lookb button,.accb button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.lookb button[aria-pressed=true],.accb button[aria-pressed=true]{border:3px solid var(--acc)}.accb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.accb i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
@@ -762,7 +763,7 @@ function chooseCard(){
   return `<div class="card main"><p class="kick">${S.path.length===1?"Foundation week done":"Module done"}</p><h2>Choose your next module</h2><p>Based on your self-checks${hasExt?(S.track==="rel"?", her view":", your friend's view"):""} and your weekly ratings, the ones marked “Recommended for you” are where you'll get the most out of your training. You can pick any of them.</p>
    ${list.map(mi=>{const m=mods()[mi];return `<button class="lesbtn" data-pick="${mi}"><span class="ln ${rec.includes(mi)?"on":""}">${mi}</span><span>${rec.includes(mi)?`<span class="tag" style="margin:0 0 4px">Recommended for you</span><br>`:""}<b>${esc(m.t)}</b><br><span class="muted">${esc(m.sub)} · 5 days</span></span></button>`}).join("")}</div>`;
 }
-const day = () => (S.days[today()] = S.days[today()] || {reps:[], line:"", saved:false, night:null});
+const day = () => { const k = (typeof sub!=="undefined" && sub==="night" && typeof nightKey!=="undefined" && nightKey) ? nightKey : today(); return (S.days[k] = S.days[k] || {reps:[], line:"", saved:false, night:null}); };
 
 // One free missed day per week (Mon–Sun) doesn't break the streak, so one bad day doesn't make him quit
 function streakInfo() {
@@ -1319,7 +1320,8 @@ function home(){
   if (sub==="lesson") sub = null;
   if (sub==="check" && needCheck) return $("v-home").innerHTML = back + checkCard(S.path[unitsDone-1]);
   if ((sub==="choose" || sub==="check") && needChoose) return $("v-home").innerHTML = back + progCard();
-  if (sub==="night") return $("v-home").innerHTML = (day().night&&day().night.saved ? back : "") + nightCard();
+  if (sub==="night") return $("v-home").innerHTML = (day().night&&day().night.saved ? `<button class="link" data-go="today">← Back to today</button>` : "") + nightCard();
+  if (sub==="today") return $("v-home").innerHTML = todayPage();
   sub = null;
   const fl = focusList(), E = EXT[S.track], hasExt = S.self && S.self.ext && S.self.ext.track===S.track;
   const ciD = ciDue();
@@ -1331,7 +1333,7 @@ function home(){
    `<a class="tile" href="${esc(LINKS.skool)}" target="_blank" rel="noopener"><span class="ticon">${ic("users")}</span><b>Community</b><span class="tbody">Being the Right Man on Skool.</span></a>`
   ];
   const nw = newWin();
-  const banners = (ciD && (S.ci||[]).length ? `<button class="winbar" data-go="checkin" style="background:var(--acc)"><span>★</span><span><b>Your ${esc(ciLabel(S.ci.length).toLowerCase())} check-in is ready</b><br>See your numbers and how far you've come. 3 minutes, +50 XP.</span></button>` : "")
+  const banners = (false ? `<button class="winbar" data-go="checkin" style="background:var(--acc)"><span>★</span><span><b>Your ${esc(ciLabel(S.ci.length).toLowerCase())} check-in is ready</b><br>See your numbers and how far you've come. 3 minutes, +50 XP.</span></button>` : "")
    + (nw?`<button class="winbar" data-win="${nw[0]}"><span>★</span><span><b>New win: ${esc(nw[1])}</b><br>${esc(nw[2])}</span><span style="opacity:.8">Tap to close</span></button>`:"")
    + (inAppBrowser() ? `<div class="note" style="border-color:var(--clay);margin-bottom:12px"><b>Open this in Safari or Chrome.</b> You're inside another app's browser, and your progress may not save here. Copy the link and open it in Safari or Chrome, then add it to your home screen.</div>` : "");
   const prog = pn ? `<button class="card" data-go="learn" style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit"><span class="kick" style="display:block">Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}</span><b style="display:block;margin:2px 0 8px">${esc(pn.cur.name)}</b><span class="tbar" style="display:block;position:relative;background:color-mix(in srgb,var(--acc) 18%,transparent)"><i style="background:var(--acc);width:${pn.total?pn.done/pn.total*100:0}%"></i></span><span class="muted" style="display:block;margin-top:8px;font-size:13px">${pn.done} of ${pn.total} lessons${pn.st.good!=null?` · Good days so far: ${pn.st.good}%`:""}</span></button>` : "";
@@ -1339,13 +1341,12 @@ function home(){
   const SH = [["deeper","wrench","Toolbox"],["patterns","film","Footage"],["mission","flag","Mission"]];
   const shorts = `<div class="shorts">${SH.map(([g,i,t])=>`<button class="short" data-go="${g}"><span class="sc">${ic(i)}</span>${t}</button>`).join("")}<a class="short" href="${esc(LINKS.skool)}" target="_blank" rel="noopener"><span class="sc">${ic("users")}</span>Community</a></div>`;
   const nd = d.night && d.night.saved, rmd = PUSH[Math.floor(Date.now()/864e5) % PUSH.length], cw = chal(), cdn = ((S.chalDays||{})[cw.w]||[]).filter(Boolean).length;
-  const HT = [tileB('data-go="night"', nd?"check":"moon", "Evening", nd?"Cool down done.":"Your Cool down. About a minute."),
-   tileB('data-go="remind"', "bolt", "Today's reminder", rmd)]
+  const HT = [tileB('data-go="remind"', "bolt", "Today's reminder", rmd)]
    .concat((S.ci||[]).length ? [tileB('data-go="chalfull"', "target", "Weekly challenge", cw.t+" · "+cdn+" of 7 days")] : [])
    .concat([tileB('data-go="courses"', "dumbbell", "Strengthen", "Courses and tools."), tileB('data-go="progress"', "medal", "My progress", "Level "+level().n+" · "+S.pts+" XP"),
    tileB('data-go="footage"', "film", "Review the footage", "What's really happening."), tileB('data-go="mission"', "flag", "Your mission", S.ob&&S.ob.six?S.ob.six:"What you want six months from now."),
    tileA(LINKS.skool, "users", "Community", "Being the Right Man on Skool.")]);
-  $("v-home").innerHTML = banners + startCard() + `<div class="tiles">${HT.join("")}<button class="tile wide alert" data-go="heat"><span class="ticon">${ic("alert")}</span><span><b>Hard moment</b><br><span class="tbody">Things are heated right now. Start here.</span></span></button></div>`;
+  $("v-home").innerHTML = banners + `<div class="tiles">${todayTile()}${HT.join("")}<button class="tile wide alert" data-go="heat"><span class="ticon">${ic("alert")}</span><span><b>Hard moment</b><br><span class="tbody">Things are heated right now. Start here.</span></span></button></div>`;
 }
 
 const QW = ["She opened up more","She seemed surprised, in a good way","Nothing changed yet","It felt awkward","I didn't get to try it"];
@@ -1363,7 +1364,7 @@ function lessonCard(l, d, sk, needSelf){
     <button class="btn wide" id="saveDay" ${d.reps.length?"":"disabled"}>Lock it in</button></div>`;
 }
 
-function todayLesson(){ const dt=S.done.find(x=>x.d===today()); return dt ? mkL(dt.m)[dt.li] : null; }
+function todayLesson(){ const k=(sub==="night"&&nightKey)||today(), dt=S.done.find(x=>x.d===k); return dt ? mkL(dt.m)[dt.li] : null; }
 function repList(l){ const ff=focusList()[0]; return [l.tr, ...l.m.r, ...(ff?[FOCUS[ff].rep]:[])]; }
 const SLOW = "Nothing changes overnight. If there's been a lot of hurt for a long time, she may get more upset, and bring up more, before things get better. What never got worked through is finally coming out, and that means you haven't failed. Stay steady.";
 const NW = ["She noticed something I did","She opened up to me","We repaired fast","She was affectionate","I stayed calm when it was hard","Nothing today"];
@@ -2274,7 +2275,7 @@ function qwBox(){ return `<div class="card" style="border:2px solid var(--clay)"
 function pzDone(L){
   if (PZ.src==="course") { const c = COURSES.find(x=>x.id===PZ.id), last = PZ.i>=c.L.length-1;
     return celebBlock(last ? "Course finished" : "Lesson done", last ? `You finished ${c.t}. That's a whole set of reps.` : `${L.t} is in your journal.`) + (last&&GIVES[PZ.id]?`<div class="note"><b>What you're building</b><br>${esc(GIVES[PZ.id][0])}</div>`:""); }
-  const bk = backupRemind();
+  const bk = "";
   const remNudge = !S.rem && S.done.length<=3 ? `<div class="card" style="margin-top:14px;text-align:center"><p class="q" style="margin-top:0">Want a nudge tomorrow?</p><button class="btn ghost wide" data-go="reminder">${ic("clock")} Set a daily reminder</button></div>` : "";
   return celebBlock("Warm up done", "Your rep is locked in. Tonight, come back for your Cool down and see how it went.", S.done.length===1?"Day one, done. The first rep is the hardest one.":push()) + moreBlock() + remNudge + bk + `<p style="text-align:center;margin-top:14px"><button class="link" data-go="feedback" style="margin:0">Something not working? Tell Leighann</button></p>`;
 }
@@ -2304,8 +2305,9 @@ function moreBlock(){
 }
 function nightDone(){
   // Called right after the Cool down is saved: the end-of-day celebration
-  PZ = null; sub = null; home(); scrollTo(0,0); const d = day(), all = d.saved && d.night && d.night.saved;
-  openOv(celebBlock(all ? "Day complete" : "Cool down done", all ? "You did your Warm up, rep and Cool down. Every step is done today." : "Nice work checking in tonight.", null, 10) + letterPrompt() + moreBlock() + `<button class="btn ghost wide" id="ovClose2">Back to today</button>`);
+  if (nightKey) { nightKey = null; PZ = null; sub = "today"; home(); scrollTo(0,0); return openOv(celebBlock("Yesterday is tracked","Good. Now let's take care of today.",null,10) + `<button class="btn wide" data-go="today">Go to today</button>`); }
+  PZ = null; sub = "today"; home(); scrollTo(0,0); const d = day(), all = d.saved && d.night && d.night.saved;
+  openOv(celebBlock(all ? "Day complete" : "Cool down done", all ? "You did your Warm up, rep and Cool down. Every step is done today." : "Nice work checking in tonight.", null, 10) + moreBlock() + `<button class="btn ghost wide" id="ovClose2">Back to today</button>`);
 }
 function pzFoot(name, last){
   const L = pzLesson(), d = day();
@@ -2453,7 +2455,7 @@ function nightPager(){
   if (nq >= st.length) nq = st.length-1; if (nq < 0) nq = 0;
   const [k, a] = st[nq], l = todayLesson(), reps = l ? repList(l) : [], DID = ["Yes","Partly","No"];
   const ready = v.how!==undefined && v.her!==undefined && (!d.saved || d.reps.every(i=>did[i]!==undefined));
-  const head = (nq>0 ? backTo('data-go="nback"',"Back") : backTo('data-go="tiles"',"Back to today")) + `<p class="obp">Cool down · ${nq+1} of ${st.length}</p><div class="pbar"><i style="width:${(nq+1)/st.length*100}%"></i></div>`;
+  const head = (nq>0 ? backTo('data-go="nback"',"Back") : backTo('data-go="today"',"Back to today")) + `<p class="obp">${nightKey?"Yesterday's ":""}Cool down · ${nq+1} of ${st.length}</p><div class="pbar"><i style="width:${(nq+1)/st.length*100}%"></i></div>`;
   let b = "";
   if (k==="how") b = `<h2>${esc(tr.night.q)}</h2>${d.saved?"":`<p class="muted">You haven't done today's Warm up yet. You can still do your Cool down.</p>`}` + nScale('data-n="how"', tr.night.o, NC, v.how);
   if (k==="did") b = `<p class="kick">This morning you chose</p><h2>${esc(reps[a]||"Your rep")}</h2><p class="q">Did you do it?</p>` + nScale(`data-did="${a}"`, DID, [NC[0],NC[2],NC[4]], did[a]);
@@ -2614,7 +2616,7 @@ function ftMonth(){
 }
 function ftPath(){
   const {L, count} = unitState(), l = L[count], pn = progNow();
-  openOv(backTo('data-go="footage"',"Review the footage") + `<h2>My path and next step</h2><div class="card"><p class="kick">Where you are</p><p style="margin:0">${pn?`Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}`:esc(TRACKS[S.track].name)} · ${S.done.length} ${S.done.length===1?"lesson":"lessons"} done</p></div><div class="card"><p class="kick">Next step</p><p style="margin:0"><b>${l?esc(unitShort(l.mi))+": "+esc(l.t):"Build your next program"}</b></p></div><div class="tiles">${tileB('data-go="lesson"',"book","Go to today's lesson","")}${tileB('data-go="learn"',"route","See my whole path","")}</div>`);
+  openOv(backTo('data-go="footage"',"Review the footage") + `<h2>My path and next step</h2>${pathCard()}<div class="card"><p class="kick">Where you are</p><p style="margin:0">${pn?`Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}`:esc(TRACKS[S.track].name)} · ${S.done.length} ${S.done.length===1?"lesson":"lessons"} done</p></div><div class="card"><p class="kick">Next step</p><p style="margin:0"><b>${l?esc(unitShort(l.mi))+": "+esc(l.t):"Build your next program"}</b></p></div><div class="tiles">${tileB('data-go="lesson"',"book","Go to today's lesson","")}${tileB('data-go="learn"',"route","See my whole path","")}</div>`);
 }
 
 // ---------- One handler for everything new ----------
@@ -2626,7 +2628,7 @@ function newClick(t){
   if (g==="startpick") { startPick(); return true; }
   if (g==="remind") { openRemind(); return true; }
   if (g==="nnext" || g==="nback") { nq += g==="nnext" ? 1 : -1; home(); scrollTo(0,0); return true; }
-  if (g==="night") { closeOv(); nq = 0; sub = "night"; if (tab!=="home") show("home"); sub = "night"; home(); scrollTo(0,0); return true; }
+  if (g==="night") { closeOv(); nq = 0; nightKey = null; sub = "night"; if (tab!=="home") show("home"); sub = "night"; home(); scrollTo(0,0); return true; }
   if (g==="learn") { closeOv(); show("progress"); psec = "path"; progress(); scrollTo(0,0); return true; }
   if (g==="progress") { closeOv(); show("progress"); return true; }
   if (g==="phub") { psec = null; progress(); scrollTo(0,0); return true; }
@@ -2658,6 +2660,91 @@ function newClick(t){
   if (t.dataset.accSet!==undefined) { S.acc = +t.dataset.accSet; save(); applyTheme(); settings("look"); return true; }
   if (t.id==="soundTog") { S.sound = !S.sound; save(); if (S.sound) chime(); settings("rem"); return true; }
   if (t.id==="confTog") { S.noConf = !S.noConf; save(); settings("rem"); return true; }
+  return false;
+}
+
+
+// ---------- Today: one tile on Home that holds the whole day ----------
+let nightKey = null;
+const ydKey = () => { const y = new Date(); y.setDate(y.getDate()-1); return today(y); };
+const tomorrowKey = () => { const y = new Date(); y.setDate(y.getDate()+1); return today(y); };
+function pathCard(){
+  const pn = progNow();
+  if (!pn) { const {L, count} = unitState(), l = L[Math.min(count, L.length-1)]; if (!l) return "";
+    const done = Math.min(count, L.length), pct = L.length ? done/L.length*100 : 0;
+    return `<button class="card" data-go="learn" style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit"><span class="kick" style="display:block">${esc(unitShort(l.mi))} · Day ${l.li+1} of ${l.m.L.length}</span><b style="display:block;margin:2px 0 8px">${esc(l.t)}</b><span class="tbar" style="display:block;position:relative;background:color-mix(in srgb,var(--acc) 18%,transparent)"><i style="background:var(--acc);width:${pct}%"></i></span><span class="muted" style="display:block;margin-top:8px;font-size:13px">${done} of ${L.length} lessons on this part of your path</span></button>`; }
+  return `<button class="card" data-go="learn" style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit"><span class="kick" style="display:block">Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}</span><b style="display:block;margin:2px 0 8px">${esc(pn.cur.name)}</b><span class="tbar" style="display:block;position:relative;background:color-mix(in srgb,var(--acc) 18%,transparent)"><i style="background:var(--acc);width:${pn.total?pn.done/pn.total*100:0}%"></i></span><span class="muted" style="display:block;margin-top:8px;font-size:13px">${pn.done} of ${pn.total} lessons${pn.st.good!=null?` · Good days so far: ${pn.st.good}%`:""}</span></button>`;
+}
+function ydDue(){
+  const yk = ydKey(), y = S.days[yk];
+  if (S.ydAsk===today() || daysIn() < 1) return false;
+  return !(y && y.night && y.night.saved);
+}
+function todayState(){
+  const d = day(), {L, count, unitsDone} = unitState(), doneToday = S.done.find(x=>x.d===today());
+  const needCheck = unitsDone>0 && !S.checks[S.path[unitsDone-1]] && !doneToday;
+  const needChoose = !needCheck && !doneToday && count===L.length;
+  const first = ciDue() && !(S.ci||[]).length;
+  const l = doneToday ? L.find(x=>x.mi===doneToday.m && x.li===doneToday.li) : L[count];
+  const pn = progNow();
+  const prog = first ? ["checkin","Start here","Your starting point. Six quick questions.", false]
+    : needCheck ? ["check","My program","Weekly review. Rate your week, then keep going.", false]
+    : needChoose ? ["choose","My program",`Build your ${(S.programs||[]).length?"next":"first"} program.`, false]
+    : ["learn","My program", pn?`Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}`:(l?unitShort(l.mi)+" · Day "+(l.li+1):"Your path"), !!doneToday];
+  const les = [first?"checkin":"lesson", "Today's lesson", l?l.t:"About 5 minutes.", !!d.saved];
+  const eve = ["night", "Evening", "Your Cool down. About a minute.", !!(d.night && d.night.saved)];
+  return {prog, les, eve, done:[prog[3],les[3],eve[3]].filter(Boolean).length};
+}
+// Things that can wait: each one offers Do it now / Another time / I don't want to do this
+function minuteItems(){
+  const L = S.later||{}, N = S.never||{}, now = new Date(), out = [];
+  const ok = k => !N[k] && !(L[k] && L[k] > today());
+  if ((S.ci||[]).length && ciDue()) { const k = "ci"+S.ci.length; if (ok(k)) out.push([k,"chart",`Your ${ciLabel(S.ci.length).toLowerCase()} check-in`,"See your numbers and how far you've come. 3 minutes.","checkin"]); }
+  const m = now.getMonth(), yr = m===11 ? now.getFullYear()+1 : now.getFullYear();
+  if ((m===11 && now.getDate()>=15) || m===0) { const k = "yr"+yr; if (ok(k) && !(S.yearPlan||{})[yr]) out.push([k,"route",`Plan ${yr}`,"Three questions about the year you want. 5 minutes.","yearplan"]); }
+  const lt = letterDue(); if (lt && !N["lt"+lt[0]]) out.push(["lt"+lt[0],"save","A letter to your future self",lt[1]+" Write a few lines to the man you'll be.","letterw",lt[0]]);
+  if (daysIn() >= 10) { const qi = QZ.findIndex((q,i)=>i>0 && !(S.qzDone||{})[i]); const k = "qz"+qi; const last = S.qzLast; if (qi>0 && ok(k) && (!last || daysBetween(last, today())>=7)) out.push([k,QZ[qi][1],QZ[qi][2],QZ[qi][3],"qz",qi]); }
+  if (daysIn() >= 7) { const lb = S.lastBk || S.bkD; if (!(lb && daysBetween(lb, today()) < 30) && ok("bk")) out.push(["bk","save","Back up my progress","Everything is saved only on this phone. Ten seconds.","bk"]); }
+  return out;
+}
+function minuteHTML(){
+  const M = minuteItems(); if (!M.length) return "";
+  return `<h3 style="margin:22px 0 4px">When you have a minute</h3><p class="muted" style="margin:0 0 10px;font-size:14px">None of these are urgent. Do them when it suits you.</p>` + M.map(([k,i,t,line,go,arg])=>`<div class="card minute" style="padding:14px 16px"><div style="display:flex;gap:12px;align-items:flex-start"><span class="ticon" style="flex:none">${ic(i)}</span><div><b>${esc(t)}</b><p class="muted" style="margin:2px 0 0;font-size:14px">${esc(line)}</p></div></div><button class="btn wide" style="margin-top:12px" ${go==="checkin"?'data-go="checkin"':""} data-mn="${k}" data-mgo="${go}" data-marg="${esc(String(arg??""))}">Do it now</button><div style="display:flex;justify-content:space-between;gap:8px;margin-top:6px"><button class="link" style="margin:0" data-mlater="${k}">Another time</button><button class="link" style="margin:0" data-mnever="${k}">I don't want to do this</button></div></div>`).join("");
+}
+function todayTile(){
+  const T = todayState(), n = minuteItems().length;
+  const dots = [T.prog,T.les,T.eve].map(x=>`<span class="tdot ${x[3]?"on":""}">${x[3]?ic("check"):""}</span>`).join("");
+  return `<button class="tile wide todayt" data-go="today"><span class="ticon">${ic(T.done===3?"check":"bolt")}</span><span style="flex:1"><b>Today</b><br><span class="tbody">${T.done===3?"Every step done. Nice work.":T.prog[0]==="checkin"?"Start here: your starting point.":T.done+" of 3 done"}${n?` · ${n} for when you have a minute`:""}</span><span class="tdots">${dots}</span></span></button>`;
+}
+function todayPage(){
+  const T = todayState(), pm = new Date().getHours() >= 15;
+  const tile = ([go,title,line,done], morning) => `<button class="tile sm rel" data-go="${go}">${done?`<span class="rdone" aria-label="Finished">${ic("check")}</span>`:""}<span class="ticon">${ic(go==="night"?"moon":go==="learn"||go==="check"||go==="choose"?"route":go==="checkin"?"flag":"book")}</span><b>${esc(title)}</b><span class="tbody">${done?"Done today.":morning&&pm?"Catch up from this morning.":esc(line)}</span></button>`;
+  const yd = ydDue() && T.prog[0]!=="checkin" ? `<div class="card" style="border:2px solid var(--clay)"><p class="kick" style="color:var(--clay)">Yesterday</p><h3>You didn't track yesterday.</h3><p class="muted">Want to do yesterday's Cool down now? It takes about a minute.</p><button class="btn wide" data-go="ydtrack">Track yesterday</button><button class="btn ghost wide" style="margin-top:8px" data-go="ydskip">Skip it</button></div>` : "";
+  return `<button class="link" data-go="tiles">← Home</button><h2 style="margin:4px 0 12px">Today</h2>${yd}<div class="tiles">${tile(T.prog,true)}${tile(T.les,true)}</div><div class="tiles">${tile(T.eve,false)}</div>` + minuteHTML();
+}
+function yearPlan(){
+  const now = new Date(), yr = now.getMonth()===11 ? now.getFullYear()+1 : now.getFullYear();
+  const Q = [`What do you want your relationship to feel like by the end of ${yr}?`, "What's one habit you'll build this year?", "What's one thing you'll stop doing?"];
+  openOv(backTo('data-go="close"',"Back") + `<p class="kick">Plan ${yr}</p><h2>The year you want</h2><p class="muted">Short answers are fine. This goes in your journal.</p>${Q.map((q,i)=>`${i?'<hr class="qsep">':""}<p class="qlab">Question ${i+1}</p><p class="q" style="margin-top:4px">${esc(q)}</p><textarea id="yp${i}" placeholder="A line or two"></textarea>`).join("")}<button class="btn wide" id="ypSave" data-yr="${yr}" style="margin-top:14px">Save my plan</button>`);
+}
+function todayClick(t){
+  const g = t.dataset.go;
+  if (g==="today") { closeOv(); if (tab!=="home") show("home"); nightKey = null; sub = "today"; home(); scrollTo(0,0); return true; }
+  if (g==="ydskip") { S.ydAsk = today(); save(); home(); return true; }
+  if (g==="ydtrack") { S.ydAsk = today(); save(); nightKey = ydKey(); nq = 0; sub = "night"; home(); scrollTo(0,0); return true; }
+  if (t.dataset.mlater) { S.later = S.later||{}; S.later[t.dataset.mlater] = tomorrowKey(); save(); home(); return true; }
+  if (t.dataset.mnever) { const k = t.dataset.mnever; S.never = S.never||{}; S.never[k] = today(); if (k.startsWith("lt")) letterMark(k.slice(2)); if (k.startsWith("qz")) { S.qzDone = S.qzDone||{}; S.qzDone[+k.slice(2)] = today(); } save(); home(); return true; }
+  if (t.dataset.mn) { const go = t.dataset.mgo, a = t.dataset.marg;
+    if (go==="checkin") return false;
+    if (go==="yearplan") { yearPlan(); return true; }
+    if (go==="letterw") { openLetterW(a); return true; }
+    if (go==="qz") { S.qzDone = S.qzDone||{}; S.qzDone[+a] = today(); S.qzLast = today(); save(); openQz(+a); return true; }
+    if (go==="bk") { backupNow(); setTimeout(()=>{ if (tab==="home") home(); }, 400); return true; }
+  }
+  if (t.id==="ypSave") { const yr = t.dataset.yr, Q = [...document.querySelectorAll('#ov .q')].map(x=>x.textContent);
+    const v = [0,1,2].map(i=>{ const a = ($("yp"+i).value||"").trim(); return a ? Q[i]+"\n"+a : ""; }).filter(Boolean).join("\n\n"); if (!v) return true;
+    S.yearPlan = S.yearPlan||{}; S.yearPlan[yr] = {d:today(), text:v}; S.jfree = S.jfree||[]; S.jfree.push({d:today(), src:"Plan "+yr, text:v}); S.pts += 10; save(); render();
+    openOv(celebBlock("Your plan is saved","It's in your journal. Read it again in a few months and see how far you've come.",null,10) + `<button class="btn ghost wide" data-go="close">Done</button>`); return true; }
   return false;
 }
 
@@ -2760,6 +2847,7 @@ document.addEventListener("input", e=>{
 
 document.addEventListener("click", e=>{
   const t = e.target.closest("button,a"); if (!t || !S || t.closest("#gate,#lock")) return;
+  if (todayClick(t)) return;
   if (newClick(t)) return;
   if (t.id==="chalShare" || t.id==="chalShare2") return;
   if (!$("ov").classList.contains("hide") && $("ov").contains(t)) {
