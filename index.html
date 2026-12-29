@@ -61,7 +61,7 @@ nav .tab .ic{width:22px;height:22px}
 .tile .ticon .ic{width:20px;height:20px}
 .pzhead{display:flex;align-items:center;gap:10px;margin:0 90px 18px 0}
 .pzbar{flex:1;display:flex;gap:4px}.pzbar i{flex:1;height:6px;border-radius:99px;background:var(--line)}.pzbar i.on{background:var(--acc)}
-.pzbody{min-height:52vh}
+.pzbody{min-height:0}
 .pzbody.in-next{animation:pzNext .28s ease}.pzbody.in-back{animation:pzBack .28s ease}
 @keyframes pzNext{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
 @keyframes pzBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
@@ -212,6 +212,8 @@ details.mod summary b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:
 .pastc{padding:12px 16px;margin-top:10px}.wday button[aria-pressed=true]{background:#2f7f86;border-color:#2f7f86}
 .daytabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:4px;border-radius:14px;margin:0 0 14px}.daytabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.daytabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}.daytabs .ic{width:16px;height:16px;fill:currentColor}
 .tstreak{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:#b8553a}.tstreak .ic{width:14px;height:14px;fill:currentColor}
+.whybox{margin-top:14px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,#2f7f86 10%,var(--card));border-left:4px solid #2f7f86;font-size:16px;line-height:1.5}.whybox b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#2f7f86;margin-bottom:4px}
+.shorts.two{grid-template-columns:repeat(2,1fr);margin-top:18px}
 .qsep{border:0;border-top:1px solid var(--line);margin:24px 0 10px}.qlab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0}
 .startc.mini{padding:14px 16px}.startc.mini h2{font-size:22px}.startc.mini .btn{min-height:48px;font-size:17px;margin-top:10px}
 .lookb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lookb button,.accb button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.lookb button[aria-pressed=true],.accb button[aria-pressed=true]{border:3px solid var(--acc)}.accb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.accb i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
@@ -851,12 +853,24 @@ function showSafety(){
 function openOv(html, closable = true){ $("ovc").innerHTML = (closable?`<button class="close" id="ovClose">Close</button>`:"") + html; $("ov").classList.remove("hide"); $("ov").scrollTop = 0; }
 function closeOv(){ $("ov").classList.add("hide"); $("ovc").innerHTML = ""; }
 
-function heat(){
-  openOv(`<h2>Staying calm</h2><p>Your body is flooded right now. The strongest man in the room is the one who can stay calm. Here's how.</p>
+function heat(sec){
+  if (sec==="calm") return openOv(backTo('data-go="heat"',"Hard moment") + `<h2>Calm down right now</h2><p>Your body is flooded. The strongest man in the room is the one who can stay calm. Here's how.</p>
    <ol class="steps"><li>Stop talking.</li><li>Breathe in for 4 seconds and out for 6. Do it five times.</li><li>Say this, in a calm voice:</li></ol>
    <div class="say">“I want to hear you. I need 20 minutes to calm down, and then I'll come back.”</div>
    <ol class="steps" start="4" style="counter-reset:s 3"><li>Do something calming: a walk, a shower, something with your hands. Don't rehearse the argument.</li><li>Come back when you said you would, and listen first.</li></ol>
    <div class="note">If you're afraid you might hurt someone, leave safely and call 911.</div>`);
+  if (sec==="help") return openOv(backTo('data-go="heat"',"Hard moment") + `<h2>When anger is a real problem</h2><p>Getting help is what a strong man does to protect his family. Think about it if any of these are true:</p>
+   <ul class="steps" style="list-style:disc;padding-left:22px"><li>Your kids or partner seem scared of you when you're mad.</li><li>You yell, break things, punch walls or slam doors.</li><li>Once you start, you can't stop.</li><li>You've said or done things you swore you never would.</li><li>Drinking makes it worse.</li></ul>
+   <p class="q">Where to start</p>
+   <div class="card" style="margin-top:8px"><b>Talk to a counselor who works with anger.</b><p class="muted" style="margin:4px 0 0">Your doctor can refer you, or you can search “anger management counselor” near you. Many do video sessions.</p></div>
+   <div class="card"><b>The Hotline: 1-800-799-7233</b><p class="muted" style="margin:4px 0 0">They also talk with people who want to change how they treat their partner. Free, any time.</p></div>
+   <div class="card"><b>Call or text 988</b><p class="muted" style="margin:4px 0 0">If you're in a dark place or thinking about hurting yourself.</p></div>
+   <div class="note">If someone is in danger right now, leave safely and call 911.</div>`);
+  openOv(`<h2>Hard moment</h2><p class="muted">Things are heated, or you just blew it. Start here.</p><div class="tiles">
+   ${tileB('data-heat="calm"',"alert","Calm down right now","Five steps. Takes 20 minutes.")}
+   ${tileB('data-course="anger"',"flame","Your anger","Where it comes from and how to handle it.")}
+   ${tileB('data-course="fixit"',"wrench","After you blow it","Repair, step by step.")}
+   ${tileB('data-heat="help"',"shield","When it's a real problem","Signs to get help, and where.")}</div>`);
 }
 
 // ---------- Views ----------
@@ -1452,7 +1466,7 @@ function progress(){
   if (!psec) h = `<div class="tiles">${tileB('data-ps="winsx"',"medal","My wins and level",`Level ${lv.n} · ${E2.length} badges`)}${tileB('data-go="footage"',"film","Review the footage","How it's really going.")}${tileB('data-ps="plan"',"route","My plan","Courses, path and check-ins.")}${tileB('data-ps="journal"',"book","My journal","Write, read, and letters to future you.")}</div>`;
   else if (psec==="winsx") h = back + `<h2>My wins and level</h2><div class="tiles">${tileB('data-ps="level"',"medal",PT.level[0],PT.level[2])}${tileB('data-ps="wins"',"star",PT.wins[0],PT.wins[2])}${tileB('data-ps="changed"',"chart",PT.changed[0],PT.changed[2])}<button class="tile sm" id="aiCopyLog" style="--tc:#34586b"><span class="ticon">${ic("link")}</span><b>Get a second opinion</b><span class="tbody">Copy your progress for any AI chat.</span></button></div>`;
   else if (psec==="plan") h = back + `<h2>My plan</h2><div class="tiles">${tileB('data-ps="learnplan"',"book","My learning plan","Courses picked for you.")}${tileB('data-ps="path"',"route","My path","Your programs and every lesson.")}${tileB('data-ps="checkins"',"chart","My check-ins","Your numbers over time.")}${tileB('data-ps="self"',"target",PT.self[0],PT.self[2])}</div>`;
-  else if (psec==="learnplan") h = planB + `<h2>My learning plan</h2><div class="tiles">${pickedIds().map(cTile).join("")}${tileB('data-go="workq"',"compass","Not sure where to start?","Answer 3 quick questions.")}</div>`;
+  else if (psec==="learnplan") h = planB + `<h2>My learning plan</h2><div class="tiles">${pickedIds().map(cTile).join("")}</div><button class="link" data-go="workq">Not sure these fit? Answer 3 quick questions →</button>`;
   else if (psec==="path") h = planB + `<h2>My path</h2>` + P.path;
   else if (psec==="checkins") h = planB + `<h2>My check-ins</h2>` + (P.checkins || `<p class="muted">Your first check-in shows up here.</p>`);
   else if (psec==="journal") h = back + `<h2>Journal</h2><div class="tiles">${tileB('data-go="jwrite"',"book","Write in my journal","Whatever's on your mind.")}${tileB('data-go="jread"',"search","Read my journals","Everything, newest first.")}${tileB('data-go="jhard"',"chat","Before a hard conversation","Get clear before you talk.")}${tileB('data-ps="letters"',"save","Letters to my future self",(S.letters||[]).length?(S.letters||[]).length+" saved":"Write one any time.")}</div>`;
@@ -1779,7 +1793,7 @@ const SG = [
  ["With myself","⚙","Your mindset, emotions, past and the man you're becoming."],
  ["With my partner","◎","Understanding her, fights, closeness, and the hard seasons."],
  ["With my kids","⌂","Being the dad they need."]];
-const sgOf = t => t.id==="dad" ? 2 : t.g===0 ? 0 : 1;
+const sgOf = t => ["dad","dadpast","teamparent"].includes(t.id) ? 2 : t.g===0 ? 0 : 1;
 function sgTopics(gi){ return TOPICS.filter(t=>sgOf(t)===gi && (t.id!=="dating"||S.track==="date")); }
 function topicProg(t){ const cs = t.it.filter(x=>x[0]==="course").map(x=>COURSES.find(c=>c.id===x[1])).filter(Boolean); const tot = cs.reduce((a,c)=>a+c.L.length,0), dn = cs.reduce((a,c)=>a+Math.min(courseDone(c.id).length,c.L.length),0); return tot ? (dn>=tot ? "✓" : dn ? dn+"/"+tot : "›") : "›"; }
 function openCourses(){ closeOv(); show("learn"); }
@@ -1806,7 +1820,7 @@ const SUBG = {
 const subTopics = (gi,si) => SUBG[gi][si][3].map(id=>TOPICS.find(t=>t.id===id)).filter(t=>t && (t.id!=="dating"||S.track==="date"));
 function openSG(gi){
   const [t,ic,d] = SG[gi];
-  if (!SUBG[gi]) return openTopic("dad");
+  if (!SUBG[gi]) return openOv(`<button class="link" data-go="courses">← Strengthen</button><h2>${esc(t)}</h2><p class="muted">${esc(d)}</p><div class="tiles">${tileB('data-topic="dad"',"home","Being the dad they need","What your kids need from you.")}${tileB('data-topic="dadpast"',"user","What I learned from my dad","Keep the good, change what hurt.")}${tileB('data-topic="teamparent"',"users","Parenting as a team","Back each other up with the kids.")}</div>`);
   openOv(`<button class="link" data-go="courses">← Strengthen</button><h2>${esc(t)}</h2><p class="muted">${esc(d)}</p>
    <div class="tiles">${SUBG[gi].map((s,si)=>tileB(`data-sub="${gi}-${si}"`, s[1], s[0], s[2])).join("")}</div>
    ${gi===0?`<button class="link" data-go="needs">Not sure? Pick what you need to work on →</button>`:S.track==="rel"?`<button class="link" data-go="decode">What does she complain about? Find out what she's really saying →</button>`:""}`);
@@ -1819,7 +1833,7 @@ function openSub(gi, si){
 function openTopic(id){
   const T = TOPICS.find(x=>x.id===id);
   const row = (attr,t,d,extra) => `<button class="lesbtn" ${attr}><span class="ln">${extra||"›"}</span><span><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></span></button>`;
-  openOv(`${T.id==="dad"?`<button class="link" data-go="courses">← Strengthen</button>`:(()=>{ const g = sgOf(T), si = (SUBG[g]||[]).findIndex(s=>s[3].includes(T.id)); return si>=0 ? `<button class="link" data-sub="${g}-${si}">← ${esc(SUBG[g][si][0])}</button>` : `<button class="link" data-sg="${g}">← ${esc(SG[g][0])}</button>`; })()}<h2>${esc(T.t)}</h2><p class="muted">${esc(T.d)}</p>
+  openOv(`${sgOf(T)===2?`<button class="link" data-sg="2">← With my kids</button>`:(()=>{ const g = sgOf(T), si = (SUBG[g]||[]).findIndex(s=>s[3].includes(T.id)); return si>=0 ? `<button class="link" data-sub="${g}-${si}">← ${esc(SUBG[g][si][0])}</button>` : `<button class="link" data-sg="${g}">← ${esc(SG[g][0])}</button>`; })()}<h2>${esc(T.t)}</h2><p class="muted">${esc(T.d)}</p>
    ${T.it.map(x=>{ if (x[0]==="go") return row(`data-go="${x[1]}"`,x[2],x[3]); const c=COURSES.find(y=>y.id===x[1]), dn=courseDone(c.id).length; return row(`data-course="${c.id}"`,c.t,c.d+" · "+c.L.length+" lessons", dn===c.L.length?"✓":dn+"/"+c.L.length); }).join("")}`);
 }
 let wq = null;
@@ -2292,7 +2306,7 @@ function pzLesson(){
 function pzSteps(full){
   const L = pzLesson(), E = exOf(L.key);
   // The daily Warm up is short: read it, hear what it sounds like, pick the rep, done. The rest lives in the full lesson.
-  if (PZ.src==="daily" && !full) { const st = ["read"]; if (E.s && E.s.length) st.push("examples"); st.push("try","done"); return st; }
+  if (PZ.src==="daily" && !full) { const st = ["read"]; if (E.s && E.s.length) st.push("examples"); st.push("try","write","done"); return st; }
   const st = ["read"];
   if (E.p) st.push("deeper");
   if (E.s && E.s.length) st.push("examples");
@@ -2318,7 +2332,7 @@ function pzScreen(name){
   const L = pzLesson(), E = exOf(L.key), d = day(), J = (S.journal||{})[L.key]||{}, R = (S.rate||{})[L.key];
   if (name==="read") return `<p class="kick">${L.kick}</p><h2>${esc(L.t)}</h2>${PZ.src==="daily"?media(L.raw):""}${PZ.src==="daily"&&L.raw.mi===0&&L.raw.li===1&&!S.qw?qwBox():""}${L.idea?`<div class="say" style="font-family:Inter,sans-serif;font-size:17px;font-weight:600">${esc(L.idea)}</div>`:""}<p>${esc(L.x)}</p>${PZ.src==="course"&&PZ.i===0?givesBox(PZ.id):""}`;
   if (name==="deeper") return `<p class="kick">Going deeper</p><h2>${esc(L.t)}</h2><p>${esc(E.p)}</p>${!(E.s&&E.s.length)?`<div class="keypt"><b>The key point</b>${esc(keyPoint(L))}</div>`:""}`;
-  if (name==="examples") return `<p class="kick">In real life</p><h2>What it looks like</h2><div class="sounds"><b>This might sound like</b>${E.s.map(soundLine).join("")}</div><div class="keypt"><b>The key point</b>${esc(keyPoint(L))}</div>`;
+  if (name==="examples") return `<p class="kick">In real life</p><h2>What it looks like</h2><div class="sounds"><b>This might sound like</b>${E.s.map(soundLine).join("")}</div>${PZ.src==="daily"&&E.p?`<div class="whybox"><b>Why it works</b>${esc(E.p)}</div>`:`<div class="keypt"><b>The key point</b>${esc(keyPoint(L))}</div>`}`;
   if (name==="quiz") { const opts = playOpts(L.tr, E), k = PZ.qk!==undefined ? PZ.qk : J.k;
     return `<p class="kick">Your playbook</p><h2>Things you can try</h2><p class="muted">What to say and what to do. Which one do you want to try next?</p><div class="obcards">${opts.map((o,j)=>`<button class="obcard" data-pzq="${j}" aria-pressed="${k===j}" style="--tc:${ICOL[playIc(o)]}"><span class="oi" style="background:var(--tc);color:#fff">${ic(playIc(o))}</span><span>${esc(o)}</span></button>`).join("")}</div>`; }
   if (name==="try") {
@@ -2326,7 +2340,12 @@ function pzScreen(name){
       return `<p class="kick">Try it today</p><h2>Your next rep</h2><div class="try"><b>${mine?"You picked":"Try it"}</b>${esc(mine||L.tr)}</div><p class="q">When will you do it?</p>${qpick("pzTry")}<textarea id="pzTry" placeholder="Tonight at dinner, or the next time she brings something up. It saves when you tap Continue or Back.">${esc(J.tt||"")}</textarea><p class="muted">Small reps, every day. That's how the muscle grows.</p>`; }
     const reps = repList(L.raw), ff = focusList()[0];
     if (d.saved) return `<p class="kick">Try it today</p><h2>Today's rep is locked in</h2><div class="donebox"><span>✓</span><div>${d.reps.map(i=>esc(reps[i])).join(" · ")||"none picked"}${d.line?`<br><span class="muted">“${esc(d.line)}”</span>`:""}</div></div>`;
-    return `<p class="kick">Try it today</p><h2>Pick today's rep</h2><p class="muted">Choose one or two to try today.${ff?" The last one is from your focus.":""}</p><div class="opts">${reps.map((r,i)=>`<button class="opt" data-prep="${i}" aria-pressed="${d.reps.includes(i)}"><i style="border:2px solid var(--acc);${d.reps.includes(i)?"background:var(--acc)":""}"></i>${esc(r)}</button>`).join("")}</div><p class="q">Write it down</p>${qpick("pzLine")}<textarea id="pzLine" maxlength="300" placeholder="Today I'm going to…">${esc(d.line||"")}</textarea>`;
+    return `<p class="kick">Try it today</p><h2>Pick today's rep</h2><p class="muted">Choose one or two to try today.${ff?" The last one is from your focus.":""}</p><div class="opts">${reps.map((r,i)=>`<button class="opt" data-prep="${i}" aria-pressed="${d.reps.includes(i)}"><i style="border:2px solid var(--acc);${d.reps.includes(i)?"background:var(--acc)":""}"></i>${esc(r)}</button>`).join("")}</div>`;
+  }
+  if (name==="write") {
+    const d = day(), reps = repList(L.raw), pick = d.reps.map(i=>reps[i]).filter(Boolean);
+    if (d.saved) return `<p class="kick">Write it down</p><h2>What you wrote</h2>${d.line?`<div class="say" style="font-family:Inter,sans-serif;font-size:17px">“${esc(d.line)}”</div>`:`<p class="muted">You didn't write anything today. That's okay.</p>`}`;
+    return `<p class="kick">Write it down</p><h2>When will you do it?</h2>${pick.length?`<div class="try"><b>Your rep</b>${pick.map(esc).join("<br>")}</div>`:""}<p class="muted">Men who write it down are more likely to do it.</p>${qpick("pzLine")}<textarea id="pzLine" maxlength="300" placeholder="Today I'm going to…">${esc(d.line||"")}</textarea>`;
   }
   if (name==="apply") { const v = PZ.rv!==undefined ? PZ.rv : (R||{}).v;
     const two = E.r && E.q;
@@ -2378,7 +2397,8 @@ function pzFoot(name, last){
   const L = pzLesson(), d = day();
   if (name==="done") { if (PZ.src==="course") { const c = COURSES.find(x=>x.id===PZ.id); return PZ.i<c.L.length-1 ? `<button class="btn" data-pz="nextlesson">Next lesson</button><button class="btn ghost wide" style="margin-top:8px" data-course="${PZ.id}">Back to the course</button>` : `<button class="btn" data-course="${PZ.id}">Back to the course</button>`; }
     return `<button class="btn" data-go="night">Go to tonight's Cool down</button><button class="btn ghost wide" style="margin-top:8px" id="ovClose2">Back to today</button>`; }
-  if (name==="try" && PZ.src==="daily" && !d.saved) return `<button class="btn" data-pz="lock" ${d.reps.length?"":"disabled"}>Lock it in</button>`;
+  if (name==="try" && PZ.src==="daily" && !d.saved) return `<button class="btn" data-pz="next" ${d.reps.length?"":"disabled"}>Continue</button>`;
+  if (name==="write" && PZ.src==="daily" && !d.saved) return `<button class="btn" data-pz="lock" ${d.reps.length?"":"disabled"}>Lock it in</button>`;
   return `<button class="btn" data-pz="next">${name==="read"&&PZ.src==="daily"&&d.saved?"See it again":"Continue"}</button>`;
 }
 function pzRender(){
@@ -2549,7 +2569,7 @@ function chalCard(){
    <p class="muted" style="font-size:13px">${n} of 5 days${c.done?" · +25 points earned":""}</p>
    <p class="q" style="margin-top:18px">How did it go?</p><div class="chips">${CHALDID.map((o,i)=>`<button class="chip" data-cl2="${i}" aria-pressed="${lg.pick===i}">${esc(o)}</button>`).join("")}</div>
    <textarea id="chalLogTxt" maxlength="400" placeholder="What did you do? What happened? (optional, saves as you type)" style="margin-top:8px">${esc(lg.text||"")}</textarea>
-   <div class="tiles" style="margin-top:14px">${tileA(LINKS.skool,"users","Share in the community","Your post is copied. Just paste it.","","chalShare")}${tileB('data-go="chalpast"',"book","My past challenges",chalLogCount()?chalLogCount()+(chalLogCount()===1?" week logged":" weeks logged"):"Your log builds here.")}</div>
+   <div class="shorts two"><a class="short" id="chalShare" href="${esc(LINKS.skool)}" target="_blank" rel="noopener"><span class="sc" style="--tc:#34586b">${ic("users")}</span>Share in the community</a><button class="short" data-go="chalpast"><span class="sc" style="--tc:#2f7f86">${ic("book")}</span>My past challenges${chalLogCount()?`<span class="muted" style="font-weight:400">${chalLogCount()} ${chalLogCount()===1?"week":"weeks"}</span>`:""}</button></div>
    <div class="note" style="margin-top:16px">Every Monday there's a new challenge for everyone, the same week no matter when you joined. Do it at least 5 days that week. Check in here to earn your points, and post your results in the group. We do this together.</div>`;
 }
 const chalLogCount = () => { const w = new Set([...Object.keys(S.chalLog||{}), ...Object.entries(S.chalDays||{}).filter(([k,a])=>(a||[]).some(Boolean)).map(x=>x[0])]); return w.size; };
@@ -2573,7 +2593,10 @@ function pickedIds(){
   if (S.track==="rel") ["herworld","fixit"].forEach(x=>ids.push(x));
   [...new Set((S.needs||[]).map(i=>NEEDS[i][1]))].forEach(x=>ids.push(x));
   TOPICS.filter(t=>pref.includes(t.id)).forEach(t=>t.it.forEach(x=>{ if (x[0]==="course") ids.push(x[1]); }));
-  return [...new Set(ids)].filter(id=>COURSES.some(c=>c.id===id)).slice(0,10);
+  const all = [...new Set(ids)].filter(id=>COURSES.some(c=>c.id===id));
+  // four at a time: finished ones drop off and the next one moves up
+  const open = all.filter(id=>{ const c = COURSES.find(x=>x.id===id); return courseDone(id).length < c.L.length; });
+  return open.slice(0,4);
 }
 function cTile(id){
   const c = COURSES.find(x=>x.id===id); if (!c) return "";
@@ -2582,14 +2605,14 @@ function cTile(id){
 }
 function coursesHTML(){
   const ids = pickedIds();
-  const T = [tileB('data-sg="0"',"user","With myself","Your mindset, feelings and past."), tileB('data-sg="1"',"heart","With my partner","Understanding her, fights and closeness."), tileB('data-topic="dad"',"home","With my kids","Being the dad they need."),
+  const T = [tileB('data-sg="0"',"user","With myself","Your mindset, feelings and past."), tileB('data-sg="1"',"heart","With my partner","Understanding her, fights and closeness."), tileB('data-sg="2"',"home","With my kids","Being the dad they need."),
    tileB('data-go="picked"',"target","Courses picked for you", ids.length?`${ids.length} ${ids.length===1?"course":"courses"} for you`:"Answer 3 quick questions."),
 ];
-  return `<h2 style="margin:0 0 12px">Strengthen your connection</h2><div class="tiles">${T.join("")}</div><div class="minilinks"><button class="link" data-go="allc">All courses and tools</button><button class="link" data-go="myplan">My path and plan</button></div>`;
+  return `<h2 style="margin:0 0 12px">Strengthen your connection</h2><div class="tiles">${T.join("")}</div><div class="shorts two"><button class="short" data-go="allc"><span class="sc" style="--tc:#34586b">${ic("book")}</span>All courses and tools</button><button class="short" data-go="myplan"><span class="sc" style="--tc:#2f7f86">${ic("route")}</span>My path and plan</button></div>`;
 }
 function openPicked(){
   const ids = pickedIds();
-  openOv(backTo('data-go="courses"',"Strengthen") + `<h2>Courses picked for you</h2><p class="muted">Based on what you told me you want to work on.</p><div class="tiles">${ids.map(cTile).join("")}${tileB('data-go="workq"',"compass","Not sure where to start?","Answer 3 quick questions.")}</div>`);
+  openOv(backTo('data-go="courses"',"Strengthen") + `<h2>Courses picked for you</h2><p class="muted">Based on what you told me you want to work on.</p><div class="tiles">${ids.map(cTile).join("")}</div><p class="muted" style="font-size:14px">Finish one and the next one shows up here.</p><button class="link" data-go="workq">Not sure these fit? Answer 3 quick questions →</button>`);
 }
 function openAllCourses(){
   openOv(backTo('data-go="courses"',"Strengthen") + `<h2>All courses</h2><div class="tiles">${tileB('data-go="deeper"',"wrench","Toolbox","Quick tools, scripts and live masterclasses.")}${tileB('data-go="quizzes"',"question","Self-checks","Find out where to start.")}</div><div class="tiles">${COURSES.filter(c=>c.id!=="dating"||S.track==="date").map(c=>cTile(c.id)).join("")}</div>`);
@@ -2831,6 +2854,7 @@ function todayClick(t){
   if (g==="ydskip") { S.ydAsk = today(); save(); startToday(true); return true; }
   if (g==="ydtrack") { closeOv(); S.ydAsk = today(); save(); nightKey = ydKey(); nq = 0; sub = "night"; home(); scrollTo(0,0); return true; }
   if (t.dataset.qp) { const box = $(t.dataset.qp); if (box) { box.value = t.dataset.v; box.dispatchEvent(new Event("input", {bubbles:true})); } t.parentNode.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===t)); return true; }
+  if (t.dataset.heat) { heat(t.dataset.heat); return true; }
   if (t.dataset.sub) { const [g,s] = t.dataset.sub.split("-").map(Number); openSub(g,s); return true; }
   if (t.dataset.msec!==undefined) { openMission(t.dataset.msec||null); return true; }
   if (t.dataset.mlater) { S.later = S.later||{}; S.later[t.dataset.mlater] = tomorrowKey(); save(); const cd = t.closest(".minute"); if (cd && t.closest("#ov")) cd.remove(); else home(); return true; }
@@ -3008,6 +3032,41 @@ Object.assign(GIVES, {fixit:["You can work through a fight and actually get to t
 TOPICS.push({id:"herworld", g:1, t:"Understanding her", ic:"◎", d:"What she's really asking for, and what to say and do.", it:[["course","herworld"],["course","lovewell"],["course","fixit"]]});
 { const T = TOPICS.find(t=>t.id==="listen"); if (T && !T.it.some(x=>x[1]==="fixit")) T.it.unshift(["course","fixit"]); }
 { const T = TOPICS.find(t=>t.id==="char"); if (T && !T.it.some(x=>x[1]==="steady")) T.it.unshift(["course","steady"]); }
+// ---------- With my kids: two more courses ----------
+const KIDC = [
+ {id:"dadpast", t:"What I learned from my dad", d:"How your dad shaped the father you are, and what you want to keep or change", L:[
+  ["Your dad is still in the room","A lot of what you do as a dad, you learned from watching yours.","How your dad handled anger, praise, mistakes and hard days became your default. That's true whether he was great, rough or missing. You don't have to blame him to see it. Seeing it is what lets you choose.","Write down three things your dad did that you still do with your kids, good or bad."],
+  ["Keep what was good","Some of what he gave you is worth passing down.","Maybe he worked hard, showed up to games or taught you to fix things. Name the good stuff on purpose, and do more of it. Your kids get the best of him through you.","Pick one good thing your dad did and do it with your kids this week."],
+  ["Change what hurt","You can stop what you swore you'd never do.","Most men have a moment they promised themselves they'd never repeat, like yelling, the silent treatment or never saying “I love you.” Under stress, it comes out anyway. Catch it early, and do the opposite on purpose.","Name the one thing your dad did that you don't want to pass on. Tell your partner so she can help you catch it."],
+  ["If he wasn't there","Missing dads leave a mark too.","If your dad was gone, checked out or unsafe, you may be figuring this out with no map. That's hard, and you can still do it. Other good men, books and your own kids will teach you as you go.","Think of one man who showed you what a good dad looks like. What did he do that you can copy?"],
+  ["The dad your kids will remember","Someday they'll describe you to someone.","Picture your kids grown up, telling a friend about their dad. What do you want them to say? Those words are your target. Small daily moments get you there.","Write one sentence you hope your kids say about you someday. Do one thing today that fits it."]
+ ]},
+ {id:"teamparent", t:"Parenting as a team", d:"How to back each other up with the kids and stop fighting about parenting", L:[
+  ["Same team in front of the kids","Kids test the gap between parents.","If your kids can play you against each other, they will. Back her up in the moment, even if you'd do it differently. Talk about it later, in private.","Next time she sets a rule with the kids, say: “Listen to your mom.” Talk about it later if you disagree."],
+  ["Agree on the big rules","Decide together before it comes up.","Screens, bedtime, chores and discipline cause a lot of fights between parents. Sit down when things are calm and agree on the few rules that matter most. Then you're not deciding in the heat of the moment.","This week, pick one rule you two keep clashing on and agree on it together."],
+  ["Share the load with the kids","She notices who does the day-to-day.","Appointments, lunches, homework, bath time and bedtime add up. Take whole parts of it, start to finish, so she isn't managing all of it.","Own one kid routine completely this week, like bedtime or the school morning."],
+  ["Show them how to love","Your kids learn love by watching you with her.","How you talk to their mom, how you fight and how you make up teaches them what to expect in their own relationships. Let them see you be kind to her, and let them see you repair.","Let your kids see you do something kind for their mom today."],
+  ["When you disagree about parenting","You'll see some things differently, and that's normal.","Disagreeing about parenting doesn't mean one of you is wrong. Listen to why she wants what she wants. Usually you both want the same thing for the kids and see different ways to get there.","Ask her: “What are you most worried about with the kids right now?” Listen before you share your view."]
+ ]}
+];
+const KIDEX = {
+ "c:dadpast:0":{p:"Kids learn far more from what they see than what they're told. The way your dad reacted when you spilled something, got a bad grade or cried is probably close to how you react now. Noticing it gives you the choice.",s:["I sound just like my dad right now.","*catches himself mid-yell and lowers his voice*","My dad never said sorry. I want to be different."],r:"I react to my kids the way my dad reacted to me.",q:"What's one thing your dad did that you catch yourself doing?"},
+ "c:dadpast:1":{p:"Even dads who got a lot wrong usually got something right. Keeping the good parts on purpose honors him and gives your kids the best of your family.",s:["My dad always showed up to my games. I'm going to be there for yours.","Grandpa taught me this. Now I'm teaching you.","*takes his son to the hardware store like his dad did*"],r:"I pass down the good things my dad did.",q:"What's the best thing your dad gave you?"},
+ "c:dadpast:2":{p:"Patterns repeat when we're tired and stressed, which is exactly when kids need us most. Naming the pattern and asking for help catching it makes it much easier to change.",s:["If you see me getting short with the kids, give me a look.","I'm sorry I yelled. That wasn't okay, and I'm working on it.","I love you, buddy. I'm proud of you."],r:"Things I swore I'd never do still slip out.",q:"What's the one thing you don't want to pass on?"},
+ "c:dadpast:3":{p:"Growing up without a steady dad can leave you unsure what to do. Many great fathers learned from coaches, uncles, friends or by trial and error. Being willing to learn is most of it.",s:["I didn't have a dad around, so I'm learning as I go.","Coach taught me more about being a man than anyone.","*asks a friend he respects how he handles bedtime fights*"],r:"I feel like I'm figuring out fatherhood with no example.",q:"Who showed you what a good dad looks like?"},
+ "c:dadpast:4":{p:"Kids remember how their dad made them feel more than any single event. Patience, showing up, saying sorry and saying “I love you” are what they'll talk about someday.",s:["I want my kids to say: my dad always had time for me.","*puts the phone down when his daughter starts talking*","I love you. Nothing you do will change that."],r:"I think about what my kids will remember about me.",q:"What do you hope your kids say about you someday?"},
+ "c:teamparent:0":{p:"Kids feel safer when their parents are on the same page. Undermining each other in front of them causes confusion and resentment. Disagreements belong in private.",s:["Listen to your mom.","We'll talk about this and get back to you.","*waits until the kids are in bed to bring it up*"],r:"I undermine her in front of the kids.",q:"Where do the kids play you two against each other?"},
+ "c:teamparent:1":{p:"Most parenting fights happen in the moment, when everyone's tired. Agreeing on a few key rules ahead of time takes a lot of stress out of the day.",s:["Can we agree on screen time so we're not fighting about it every night?","What matters most to you on bedtime?","Let's write down our three house rules."],r:"We argue about the rules in front of the kids.",q:"Which rule do you two clash on most?"},
+ "c:teamparent:2":{p:"The day-to-day work of raising kids is a lot. When you own whole routines, she gets a real break, and the kids get more of you.",s:["I've got bedtime tonight. Go relax.","I'll handle school pickup this week.","*packs the lunches without being asked*"],r:"She handles most of the kids' day-to-day.",q:"Which kid routine could you take over?"},
+ "c:teamparent:3":{p:"Your kids are learning what love looks like by watching you. Seeing you be kind to their mom, and seeing you make up after a fight, teaches them more than any talk.",s:["Your mom works so hard for us. Let's make her dinner.","Sorry I was short with you earlier. You didn't deserve that.","*hugs her in the kitchen with the kids around*"],r:"My kids see more fighting than kindness between us.",q:"What are your kids learning from how you treat their mom?"},
+ "c:teamparent:4":{p:"You came from different families, so you'll have different instincts. Listening to her reasons often shows you both want the same thing for the kids.",s:["What are you most worried about with the kids right now?","Help me understand why this one matters so much to you.","I think we want the same thing. Let's figure out how to get there."],r:"Parenting disagreements turn into fights.",q:"What are you both trying to give your kids?"}
+};
+COURSES.push(...KIDC.filter(c=>!COURSES.some(x=>x.id===c.id)));
+Object.assign(EX, KIDEX);
+Object.assign(GIVES, {dadpast:["You choose what to pass down instead of repeating it.","Your kids, and their kids."], teamparent:["You and her stop fighting about the kids and start backing each other up.","Your kids, who feel safer when you're a team."]});
+TOPICS.push({id:"dadpast", g:2, t:"What I learned from my dad", ic:"◎", d:"How your dad shaped the father you are.", it:[["course","dadpast"],["course","child"]]});
+TOPICS.push({id:"teamparent", g:2, t:"Parenting as a team", ic:"⌂", d:"Back each other up and stop fighting about the kids.", it:[["course","teamparent"]]});
+
 
 
 
