@@ -211,6 +211,7 @@ details.mod summary b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:
 .wfeat .sc{color:#fff!important}.wfeat .sc .ic{fill:#fff}.obcards .obcard:nth-child(6n+1) .oi{background:#c98a2e;color:#fff}.obcards .obcard:nth-child(6n+2) .oi{background:#34586b;color:#fff}.obcards .obcard:nth-child(6n+3) .oi{background:#2f7f86;color:#fff}.obcards .obcard:nth-child(6n+4) .oi{background:#34586b;color:#fff}.obcards .obcard:nth-child(6n+5) .oi{background:#b8553a;color:#fff}.obcards .obcard:nth-child(6n+6) .oi{background:#2f7f86;color:#fff}.obcards .obcard .oi .ic{fill:#fff}.wday button[aria-pressed=true]{background:#2f7f86;border-color:#2f7f86;color:#fff}
 .pastc{padding:12px 16px;margin-top:10px}.wday button[aria-pressed=true]{background:#2f7f86;border-color:#2f7f86}
 .daytabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:4px;border-radius:14px;margin:0 0 14px}.daytabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.daytabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}.daytabs .ic{width:16px;height:16px;fill:currentColor}
+.tstreak{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:#b8553a}.tstreak .ic{width:14px;height:14px;fill:currentColor}
 .qsep{border:0;border-top:1px solid var(--line);margin:24px 0 10px}.qlab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0}
 .startc.mini{padding:14px 16px}.startc.mini h2{font-size:22px}.startc.mini .btn{min-height:48px;font-size:17px;margin-top:10px}
 .lookb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lookb button,.accb button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.lookb button[aria-pressed=true],.accb button[aria-pressed=true]{border:3px solid var(--acc)}.accb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.accb i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
@@ -1352,7 +1353,7 @@ function home(){
   ];
   const nw = newWin();
   const banners = (false ? `<button class="winbar" data-go="checkin" style="background:var(--acc)"><span>★</span><span><b>Your ${esc(ciLabel(S.ci.length).toLowerCase())} check-in is ready</b><br>See your numbers and how far you've come. 3 minutes, +50 XP.</span></button>` : "")
-   + (nw?`<button class="winbar" data-win="${nw[0]}"><span>★</span><span><b>New win: ${esc(nw[1])}</b><br>${esc(nw[2])}</span><span style="opacity:.8">Tap to close</span></button>`:"")
+   + ""
    + (inAppBrowser() ? `<div class="note" style="border-color:var(--clay);margin-bottom:12px"><b>Open this in Safari or Chrome.</b> You're inside another app's browser, and your progress may not save here. Copy the link and open it in Safari or Chrome, then add it to your home screen.</div>` : "");
   const prog = pn ? `<button class="card" data-go="learn" style="display:block;width:100%;text-align:left;margin-bottom:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit"><span class="kick" style="display:block">Program ${pn.cur.n} · Part ${pn.part} of ${pn.parts}</span><b style="display:block;margin:2px 0 8px">${esc(pn.cur.name)}</b><span class="tbar" style="display:block;position:relative;background:color-mix(in srgb,var(--acc) 18%,transparent)"><i style="background:var(--acc);width:${pn.total?pn.done/pn.total*100:0}%"></i></span><span class="muted" style="display:block;margin-top:8px;font-size:13px">${pn.done} of ${pn.total} lessons${pn.st.good!=null?` · Good days so far: ${pn.st.good}%`:""}</span></button>` : "";
   const reminder = `<div class="card" style="margin-bottom:12px;padding:14px 16px;border-left:4px solid var(--clay)"><p class="kick" style="margin:0">Today's reminder</p><p style="margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.4">${esc(PUSH[Math.floor(Date.now()/864e5) % PUSH.length])}</p></div>`;
@@ -1365,7 +1366,7 @@ function home(){
    tileB('data-go="courses"', "dumbbell", "Strengthen", "Strengthen your connection."),
    tileB('data-go="progress"', "medal", "My progress", "Review the footage, your wins and your level.")];
   const circ = `<div class="shorts three"><button class="short" data-go="heat"><span class="sc" style="--tc:#b8553a">${ic("alert")}</span>Hard moment</button><a class="short" href="${esc(LINKS.skool)}" target="_blank" rel="noopener"><span class="sc" style="--tc:#34586b">${ic("users")}</span>The club</a><button class="short" data-go="mission"><span class="sc" style="--tc:#c98a2e">${ic("flag")}</span>My mission</button></div>`;
-  $("v-home").innerHTML = banners + hype() + `<div class="tiles">${HT.join("")}</div>` + circ;
+  $("v-home").innerHTML = banners + `<div class="tiles">${HT.join("")}</div>` + circ;
 }
 
 const QW = ["She opened up more","She seemed surprised, in a good way","Nothing changed yet","It felt awkward","I didn't get to try it"];
@@ -2348,6 +2349,7 @@ const STREAK_MS = [3,7,14,21,30,50,75,100,150,200,365];
 function celebBlock(title, text, line, xp){
   const gained = xp!=null ? xp : Math.max(0, (S.pts||0) - (PZ && PZ.pts0!=null ? PZ.pts0 : S.pts)), sk = streak(), nw = newWin(), ms = STREAK_MS.includes(sk) && S.msSeen!==sk;
   if (ms) { S.msSeen = sk; save(); }
+  if (nw) { S.seenW = S.seenW||[]; S.seenW.push(nw[0]); save(); }
   confetti(ms || nw ? 90 : 55);
   const pic = S.prof && S.prof.pic;
   return `<div class="donebig celebrate"><div class="dcirc">${ic("check")}</div><h2>${esc(ms ? sk+"-day streak!" : title)}</h2><p>${esc(ms ? "That's "+sk+" days in a row. This is who you are now." : text)}</p>
@@ -2798,7 +2800,7 @@ function minuteHTML(one){
 function todayTile(){
   const T = todayState(), n = minuteItems().length;
   const dots = [T.prog,T.les,T.eve].map(x=>`<span class="tdot ${x[3]?"on":""}">${x[3]?ic("check"):""}</span>`).join("");
-  return `<button class="tile sm todayt" data-go="today" style="--tc:#c98a2e"><span class="ticon">${ic(T.done===3?"check":"bolt")}</span><b>Today</b><span class="tbody">${T.done===3?"Every step done.":T.done?"Tap to keep going.":"Tap to start."}</span><span class="tdots">${dots}</span></button>`;
+  return `<button class="tile sm todayt" data-go="today" style="--tc:#c98a2e"><span class="ticon">${ic(T.done===3?"check":"bolt")}</span><b>Today</b><span class="tbody">${T.done===3?"Every step done.":T.done?"Tap to keep going.":"Tap to start."}</span><span class="tdots">${dots}</span>${streak()>=2?`<span class="tstreak">${ic("flame")} ${streak()}-day streak</span>`:""}</button>`;
 }
 function todayPage(){
   const T = todayState(), pm = new Date().getHours() >= 15;
