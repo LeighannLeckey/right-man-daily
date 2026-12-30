@@ -228,6 +228,11 @@ details.mod summary b{font-family:"Barlow Condensed",Inter,sans-serif;font-size:
 .tkt[aria-pressed=true]{outline:3px solid #2f7f86;outline-offset:-3px}
 .obsq{grid-template-columns:1fr 1fr}.obsq .obcard{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:118px;padding:14px;font-size:15px}
 .celeb{text-align:center;padding:8px 0}.celeb h2{font-size:28px;margin:6px 0}
+.disc{margin:10px 0 14px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--line);font-size:14px;line-height:1.45;color:var(--soft)}
+.safetyc{padding:16px;border-radius:16px;border:2px solid #b8553a;background:color-mix(in srgb,#b8553a 7%,var(--card));margin:8px 0 14px}.safetyc p{margin:0 0 10px;line-height:1.5}.safetyc p:last-child{margin-bottom:0}.safetyc .sf911{font-weight:700;color:#b8553a}
+.pickb{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#c98a2e;color:#fff;font:700 11px Inter,sans-serif;letter-spacing:.03em}.tile.picked,.lesbtn.picked{border:2px solid #c98a2e!important}
+.rrow{margin:10px 0}.rrow p{margin:0 0 6px;font-weight:600}.rscale.sm button{min-height:40px}
+.sbs{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0}.sbs>div{display:grid;grid-template-columns:1fr 44px 44px;gap:6px;padding:8px 12px;border-top:1px solid var(--line);align-items:center;font-size:14px}.sbs>div:first-child{border-top:0;background:color-mix(in srgb,var(--acc) 8%,transparent)}.sbs b{text-align:center}.sbs .gap{background:color-mix(in srgb,#c98a2e 12%,transparent)}
 .qsep{border:0;border-top:1px solid var(--line);margin:24px 0 10px}.qlab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0}
 .startc.mini{padding:14px 16px}.startc.mini h2{font-size:22px}.startc.mini .btn{min-height:48px;font-size:17px;margin-top:10px}
 .lookb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lookb button,.accb button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.lookb button[aria-pressed=true],.accb button[aria-pressed=true]{border:3px solid var(--acc)}.accb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.accb i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
@@ -2652,10 +2657,9 @@ function cTile(id){
 }
 function coursesHTML(){
   const ids = pickedIds();
-  const T = [tileB('data-sg="0"',"user","With myself","Your mindset, feelings and past."), tileB('data-sg="1"',"heart","With my partner","Understanding her, fights and closeness."), tileB('data-sg="2"',"home","With my kids","Being the dad they need."),
-   tileB('data-go="picked"',"target","Courses picked for you", ids.length?`${ids.length} ${ids.length===1?"course":"courses"} for you`:"Answer 3 quick questions."),
+  const T = [tileB('data-go="programs"',"route","Programs", S.quiz ? "Picked for you: "+progById(AREA_GO[S.quiz.top][0]).t : "Step-by-step programs, plus a quiz."), tileB('data-sg="0"',"user","With myself","Your mindset, feelings and past."), tileB('data-sg="1"',"heart","With my partner","Understanding her, fights and closeness."), tileB('data-sg="2"',"home","With my kids","Being the dad they need."),
 ];
-  return `<h2 style="margin:0 0 12px">Strengthen your connection</h2><div class="tiles">${T.join("")}</div><div class="shorts two"><button class="short" data-go="allc"><span class="sc" style="--tc:#34586b">${ic("book")}</span>All courses and tools</button><button class="short" data-go="myplan"><span class="sc" style="--tc:#2f7f86">${ic("route")}</span>My path and plan</button></div>`;
+  return `<h2 style="margin:0 0 12px">Strengthen your connection</h2><div class="tiles">${T.join("")}</div><div class="shorts three"><button class="short" data-go="picked"><span class="sc" style="--tc:#c98a2e">${ic("target")}</span>Courses picked for you</button><button class="short" data-go="allc"><span class="sc" style="--tc:#34586b">${ic("book")}</span>All courses and tools</button><button class="short" data-go="myplan"><span class="sc" style="--tc:#2f7f86">${ic("route")}</span>My path and plan</button></div>`;
 }
 function openPicked(){
   const ids = pickedIds();
@@ -2979,7 +2983,7 @@ function heardHTML(){
     if (!v) return;
     const lab = {sit:"Where you're at", want:"You want help with", grew:"Growing up, the men around you", often:"How often she brings hard things to you", six:"Six months from now", tkn:"Each night you'll track"}[q.k] || q.q;
     B.push(`<div class="hbub"><span class="muted">${esc(lab)}</span><b>${esc(v)}</b></div>`); });
-  return `<p class="kick">Thanks for being straight with me</p><h2>Here's what I heard</h2><div class="hbubs">${B.join("")}</div><p>That's a good place to start. Your first lesson takes about 5 minutes, and most of it is tapping.</p><button class="btn big wide" data-go="today">Start Day 1</button>`;
+  return `<p class="kick">Thanks for being straight with me</p><h2>Here's what I heard</h2><div class="hbubs">${B.join("")}</div><p>That's a good place to start. First step: a quick quiz that shows you what to work on first.</p><button class="btn big wide" data-go="pquiz">Take the quiz: What should I work on first?</button><button class="btn ghost wide" style="margin-top:8px" data-go="today">Skip for now and start Day 1</button>`;
 }
 
 // ---------- Big idea names (shown only after Leighann approves them) ----------
@@ -3097,6 +3101,580 @@ function v3Click(t){
   }
   if (t.dataset.ntr) { const [key, v] = [t.dataset.ntr, +t.dataset.v]; const d = day(); d.night = d.night||{}; d.night.tried = d.night.tried||{}; d.night.tried[key] = v; save(); home(); return true; }
   if (t.dataset.d1f!==undefined) { S.d1feel = +t.dataset.d1f; save(); const r = $("d1reply"); if (r) r.textContent = ["That's what we're going for. Keep it up tomorrow.","That's normal on Day 1. It builds.","Hang in there. Day 1 is often the hardest.","That's okay. Give it a few days."][S.d1feel]; t.parentNode.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===t)); return true; }
+  return false;
+}
+
+
+// ======================= Programs (from "Being the Right Man: courses and quiz") =======================
+
+// ---------- Program content: Being the Right Man (main program, 27 lessons) ----------
+const pT = x => ({k:"t", x});
+const pQ = (q, o) => ({k:"q", q, o});
+const pM = (q, o, r, safe) => ({k:"m", q, o, r, safe:!!safe});
+const pR = (q, items, save) => ({k:"r", q, items, save});
+const pP = (q, o, n, save, r) => ({k:"p", q, o, n, save, r});
+const SCORE6 = ["Staying calm when she's upset","Listening until she feels understood","Owning my mistakes","Following through without reminders","Carrying my share at home","Being someone she can trust"];
+const HEALTH10 = ["We can talk about money without a fight","We laugh together most weeks","When we fight, we make up within a day","She tells me when something's wrong","I tell her when something's wrong","We spend time together without phones","We both carry the house and kids","I trust her, and she trusts me","We still touch and stay close","We're on the same page about the future"];
+const PROG_MAIN = {id:"main", t:"Being the Right Man", grp:"main", d:"The main program. You, her, the relationship, then a 30-day plan.", parts:[["Start here",0,2],["Part 1, Module 1: You",2,9],["Part 1, Module 2: Her",9,14],["Part 1, Module 3: The relationship",14,19],["Part 2: Doing something about it",19,27]], L:[
+ {t:"She's doing her side. This is yours.", d:"Pick your track", s:[
+  pT("If she's doing work on her side, good. This is yours. You can't fix her half, and she can't fix yours. What you can do is show up as a better man, starting today."),
+  pQ("Which one fits you right now?", [["I'm working on my relationship","Good. Everything here is built for that. Lesson by lesson, you'll get better at the stuff that matters to her."],["I'm single and dating","Good. The Dating Like a Grown Man program in Tools is built for you. The rest still helps."],["We're separated or on the edge","Then this matters even more. Go slow, and do the lessons in order."]]),
+  pT("You picked this track when you started. You can switch it any time in Settings, under About me.")],
+  big:"Her side is hers. Your side is yours. Start with yours.", tr:"Tell her one sentence tonight: “I'm working on my side of this.” Then leave it there. No speech."},
+ {t:"How this works: one lesson, one move", d:"Set a daily time for your lesson", s:[
+  pT("Every lesson takes about 5 minutes and ends with one thing to do or say. Small moves, done every day, are what change a relationship."),
+  pT("Guys who pick a set time stick with it. The ones who wait for a good moment usually stop by week two."),
+  pP("When will you do your lesson each day?", ["With my morning coffee","On my lunch break","In the truck before I walk in the door","Before bed"], 1, "time", "Good. That's your time now. Treat it like a meeting you don't skip.")],
+  big:"One lesson, one move, every day.", tr:"Set a phone alarm for your lesson time, starting tomorrow."},
+ {t:"What kind of man do you want to be in this relationship?", d:"Pick 3 words you want her to use about you", s:[
+  pT("A year from now, she's describing you to a friend. What does she say? That picture is your target. Everything else in this program is about getting there."),
+  pP("Pick 3 words you want her to use about you a year from now.", ["Steady","Safe","Patient","Honest","Fun","Someone I can count on","A good listener","On my side"], 3, "words", "Those 3 words are your target. Read them before a hard talk."),
+  pT("Right now she might use different words. That's okay. You're not there yet, and that's why you're here.")],
+  big:"Pick the man you want to be, then act like him one move at a time.", tr:"Write your 3 words somewhere you'll see them every day, like your phone lock screen."},
+ {t:"Your scorecard: how you actually show up", d:"Rate yourself on 6 things, then ask her to rate the same 6", s:[
+  pT("Most men think they're doing better than their partner thinks they are. The only way to know is to ask. First, rate yourself. Be honest. Nobody sees this but you."),
+  pR("Rate yourself from 1 (rarely) to 5 (almost always).", SCORE6, "me"),
+  pT("Now the hard part. Ask her to rate you on the same 6. Don't argue with her numbers. Just say thanks. You can enter her numbers in lesson 20."),
+  pQ("How do you feel about asking her?", [["I'll do it","Good. That takes guts. Her numbers will tell you where to start."],["Nervous","That's normal. Say: “I'm working on myself and I want your honest take.”"],["Not ready yet","That's okay. Come back to it before lesson 20."]])],
+  big:"Your score and her score are both real. The gap is where the work is.", tr:"Ask her: “Would you rate me 1 to 5 on these 6 things? I want the honest answer.” Then just say thanks."},
+ {t:"Stop reacting, start responding", d:"Learn the 20-minute break", s:[
+  pT("When a fight heats up, your body goes into fight mode. Your heart races, your hearing narrows, and you say things you can't take back. Nobody thinks straight like that."),
+  pQ("What happens to you when a fight gets hot?", [["I get loud","Then the break is your best tool. Learn the line and use it early."],["I go quiet","The break works for you too. It means you come back instead of checking out."],["I keep arguing","Then you need the break most. Winning the point while heated costs you later."],["I stay pretty calm","Good. Use the break anyway when she needs one."]]),
+  pT("The 20-minute break: say the line, leave the room, calm your body down, then come back. The coming back is the important part. Twenty minutes is about how long your body takes to settle.")],
+  big:"Calm down first. Then talk.", tr:"Next time it gets heated, say: “I'm getting heated. I need 20 minutes. I'll come back and finish this.” Then come back."},
+ {t:"Going silent and walking off", d:"Say when you'll be back instead of just leaving", s:[
+  pT("Walking off without a word feels like keeping the peace. To her, it feels like being dropped in the middle of something that matters. She doesn't know if you're coming back."),
+  pT("The fix is simple. Say when you'll be back, and then be back at that time. That one sentence turns walking off into a break she can trust."),
+  pQ("When you walk off, what's usually going on?", [["I don't want to say something bad","That's a good instinct. Just tell her you're coming back."],["I don't know what to say","That's fine. Say “I need a minute.” You can figure out the rest after."],["I'm done with the conversation","Then this one's for you. Leaving it unfinished keeps it coming back."]])],
+  big:"Leave the room if you need to. Tell her when you'll be back.", tr:"Next time you need space, say: “I need a minute. I'll be back at 8.” Then show up at 8."},
+ {t:"Listening until she feels understood", d:"Repeat back what she said until she says “yes, that's it”", s:[
+  pT("Most men listen to answer. She can tell. Listening until she feels understood means your only job is to get it, and to prove you got it."),
+  pT("Here's how. Let her finish. Say back what you heard, in your own words. Then ask, “Did I get that right?” Keep going until she says yes."),
+  pQ("What do you usually do while she's talking?", [["Plan my answer","Most guys do. Try putting all your focus on her words instead."],["Think about how to fix it","Fixing can wait. Understanding comes first."],["Wait for her to finish","Good start. Now add the repeat-back."],["Ask questions","That's a strong move. Keep doing it."]])],
+  big:"She has to feel heard before she can hear you.", tr:"Next time she tells you something, say: “So what I'm hearing is ___. Did I get that right?” Keep going until she says yes."},
+ {t:"Getting defensive", d:"Swap “That's not what happened” for “Tell me what it was like for you”", s:[
+  pT("When she brings something up, it can feel like an attack. So you defend: you correct the facts, explain why, or bring up something she did. It feels fair. To her, it sounds like you don't care."),
+  pQ("What's your usual defense?", [["Correcting the facts","Her feelings matter more than the details right now."],["Explaining why I did it","Explaining can wait. Hear her first."],["Bringing up what she did","That turns one problem into two. Handle hers first."],["Shutting down","That's a defense too. Stay in it a little longer."]]),
+  pT("One swap changes a lot. Instead of “That's not what happened,” say “Tell me what it was like for you.” You don't have to agree. You just have to want to understand.")],
+  big:"Get curious instead of defensive.", tr:"Next time she brings something up, say: “Tell me what it was like for you.” Then listen."},
+ {t:"The stories you tell yourself", d:"Catch the stories that make things worse", s:[
+  pT("When things are hard, your head tells stories. “She's never happy.” “Nothing I do is enough.” They feel true. They also make you give up or get angry."),
+  pM("Tap any stories that sound like you.", ["She's never happy","Nothing I do is enough","She's always on my case","Why bother trying","She doesn't appreciate me"], "Good. Naming the story is how you stop believing it."),
+  pT("Check the story against what actually happened. Was there one good moment this week? Did she thank you once? Swap the story for what's true.")],
+  big:"Check the story against what actually happened.", tr:"Next time you think “nothing I do is enough,” name one thing that went right this week instead."},
+ {t:"Under every complaint is a request", d:"Turn her complaints into what she's asking for", s:[
+  pT("When she complains, she's usually asking for something. “You're always on your phone” means “I want your attention.” “I do everything around here” means “I need help.”"),
+  pQ("She says: “You never plan anything.” What's the request?", [["She wants me to plan a date","Yes. She wants to feel like a priority, and she doesn't want to do all the planning."],["She's just complaining","Try hearing the ask underneath it. It's usually there."],["She wants more fun","Close. The ask is to plan some of it yourself."]]),
+  pT("Take her last 3 complaints. For each one, ask yourself: what is she asking me for? Then do one of them this week.")],
+  big:"Hear the request inside the complaint.", tr:"Think of her last 3 complaints. Write down the request behind each one, and do one this week."},
+ {t:"Why she stopped bringing things up", d:"Ask what she stopped telling you", s:[
+  pT("If she used to tell you what bothered her and now she doesn't, things didn't get better. She stopped because it didn't go anywhere. Quiet can be the worst sign."),
+  pQ("Has she stopped bringing things up?", [["Yes, she's gone quiet","Then this question matters. Ask it gently, and be ready to listen."],["Not sure","That's worth finding out. Ask her."],["No, she still tells me","Good. Keep it that way by handling what she brings."]]),
+  pT("Ask her one question, then just listen. Don't defend. Don't fix it on the spot. Thank her for telling you.")],
+  big:"When she stops complaining, she may have stopped hoping.", tr:"Ask her: “Is there something you stopped telling me because it didn't go anywhere?” Then just listen."},
+ {t:"Who's carrying the relationship?", d:"Take one thing over completely", s:[
+  pT("Someone remembers the birthdays, the appointments, what the kids need and when the bills are due. If that's her, she's carrying a lot more than you see."),
+  pM("Tap what she keeps track of.", ["Appointments","Birthdays and gifts","School stuff","Groceries and meals","Bills","Plans with friends and family","How we're doing as a couple"], "That's a lot. Now pick one to take over completely."),
+  pT("Taking it over means you notice, plan and finish it without being reminded. Helping when asked still leaves her managing it.")],
+  big:"If she has to remind you, she's still carrying it.", tr:"Pick one thing she tracks and own it completely. Tell her: “I've got this from now on.”"},
+ {t:"Trust: your words have to match your actions", d:"Keep one small promise every day for a week", s:[
+  pT("Trust is built in small moments. Doing what you said, being where you said, telling the truth when it's awkward. Every broken small promise teaches her your word doesn't hold."),
+  pT("Secrets break trust fast. Hidden spending, hidden messages, porn. In this program porn counts as cheating, because most women feel it as betrayal. If you'd hide it from her, that tells you something."),
+  pQ("Is there anything you're hiding from her right now?", [["Yes","Then that's your work. Ending it comes first, then telling the truth."],["Not sure","If you'd be uncomfortable with her seeing it, treat it as a yes."],["No","Good. Keep your small promises and trust keeps growing."]])],
+  big:"Your word holds when your actions match it.", tr:"Make one small promise every day this week and keep it. Start today."},
+ {t:"She's watching whether it lasts", d:"Why she doubts a good week", s:[
+  pT("You've had a good week. She doesn't seem to notice, or says “we'll see.” That stings. She's seen good weeks before that didn't last."),
+  pQ("What do you want to do when she doubts you?", [["Point out how hard I'm trying","Asking for credit makes it about you. Let her notice on her own."],["Give up","Don't. This is the part where change becomes real."],["Keep going","That's it. Time is what proves it."]]),
+  pT("Don't ask for credit. Keep going. After a few months of the same behavior, she'll start to trust it.")],
+  big:"Keep going without asking for credit.", tr:"This week, do one good thing without mentioning it or waiting for a thank-you."},
+ {t:"Your fight loop", d:"Map how your fights start, build and end", s:[
+  pT("Most couples have the same fight over and over. It starts the same way, builds the same way and ends the same way. Once you see your loop, you can break it."),
+  pQ("How do your fights usually start?", [["She brings up a problem","Then your first reply sets the tone. Listen first."],["I snap about something small","Then stress is probably the trigger. Catch it early."],["Over the same old topic","Then the loop is predictable, and you can plan for it."]]),
+  pQ("Where could you break the loop?", [["At the start, by listening","That's the easiest point. One calm answer changes everything."],["In the middle, by taking a break","Good. Use the 20-minute break."],["At the end, by repairing faster","Good. Lesson 26 walks you through repair."]])],
+  big:"See the loop. Break it at one point.", tr:"The next time a fight starts, do the one thing you picked to break the loop."},
+ {t:"Relationship health check", d:"Tap through a 10-question check", s:[
+  pT("Ten quick questions about how you two are doing. Be honest. This isn't a test. It shows you what's strong and what needs work."),
+  pR("Rate each one from 1 (not true) to 5 (very true).", HEALTH10, "health"),
+  pT("Look at your lowest two. Those are worth working on first. Your highest ones are what's working, so protect them.")],
+  big:"Know what's strong and what needs work.", tr:"Pick your lowest-scoring item and do one small thing about it this week."},
+ {t:"What's holding you two together", d:"Name what's still good", s:[
+  pT("When things are hard, it's easy to forget what's good. But something has kept you two together. Naming it reminds you both what you're fighting for."),
+  pM("Tap what's still good between you.", ["We laugh together","We're good parents together","We have a history","We still find each other attractive","We're a good team when it counts","We want the same things"], "That's worth protecting. Say it to her."),
+  pT("Protect these. When things get tense, don't let a fight touch them.")],
+  big:"Know what's good, and protect it.", tr:"Tell her one thing that's still good between you: “I love that we still ___.”"},
+ {t:"When it's past arguing", d:"What an app can't fix, and where to get help", safety:true, s:[
+  pT("Some problems are bigger than communication. If there's been violence, threats, or she's afraid of you, an app is not the right tool. Real help is."),
+  {k:"safety"},
+  pT("If none of that is going on, good. Keep going with the program. If some of it is, get help first and keep using this alongside it.")],
+  big:"Some problems need real help, and getting it is a strong move.", tr:"If anything on the safety screen fit, call the number or find a program this week."},
+ {t:"Your standards as a partner", d:"Write 5 things she can count on from you every week", s:[
+  pT("Standards are what you do no matter what kind of week it was. They're promises to yourself as much as to her. Pick ones you can keep on your worst week."),
+  pP("Pick 5 things she can count on from you every week.", ["A weekly date or time together","Phone away at dinner","Doing my share without reminders","Asking how she's really doing","Owning my mistakes fast","Keeping my temper","Telling her what I appreciate","Planning something for us"], 5, "stds", "Those are your standards. Keep them on the hard weeks too."),
+  pT("Read your 5 every Sunday. Ask yourself if you kept them.")],
+  big:"Standards are what you do on your worst week.", tr:"Pick one of your 5 standards and do it today."},
+ {t:"Putting it together", d:"See your scorecard, her rating and your health check side by side", s:[
+  pT("You've rated yourself, asked her to rate you and checked the health of your relationship. Now look at it all together. Where her numbers are lower than yours, that's where to start."),
+  {k:"herscore"},
+  {k:"summary"},
+  pT("Pick the one thing that shows up most. That's your focus for the next 30 days.")],
+  big:"Start where her numbers and yours disagree.", tr:"Pick your one focus for the next 30 days and write it down."},
+ {t:"Bringing it up with her", d:"A 4-line script to start the talk", s:[
+  pT("Starting the talk is the hardest part. Most men either avoid it or start with blame. This 4-line script does neither."),
+  pT("1. “I've been working on myself.” 2. “I want to get better at ___.” 3. “What would help most from your side?” 4. “I'm going to try for 30 days. Tell me how I'm doing.”"),
+  pQ("How do you think she'll react?", [["Surprised","That's okay. Surprise is better than doubt."],["Doubtful","That's fair. Your 30 days will speak louder than the talk."],["Glad","Good. Keep the talk short and let your actions do the rest."]])],
+  big:"Start the talk with your part.", tr:"Use the 4-line script with her this week, at a calm time."},
+ {t:"Week 1 of your 30 days: own it", d:"Tell her one thing you're going to change, no “but”", s:[
+  pT("Week 1 is about owning it. Tell her one thing you're going to change, and don't add a “but.” A “but” cancels everything before it."),
+  pQ("Which do you want to own first?", [["My temper","Good. Say: “I've been losing my temper, and I'm going to change that.”"],["Not listening","Good. Say: “I haven't been listening well. I'm working on it.”"],["Not doing my share","Good. Say: “You've been carrying too much. I'm taking more on.”"],["Something else","Say it plainly, with no excuse after it."]]),
+  pT("Then stop talking. Don't explain why. Let her take it in.")],
+  big:"Own it plainly. No “but.”", tr:"Tell her one thing you're going to change. No “but.” Then stop talking."},
+ {t:"Week 2: talk it through", d:"Have a weekly 15-minute check-in", s:[
+  pT("Week 2 adds a weekly check-in. 15 minutes, phones away, same time each week. It's where small things get said before they turn into big fights."),
+  pT("Use these questions: “What went well this week?” “What was hard?” “What's one thing I could do better?” “What do you need from me next week?”"),
+  pQ("When could your check-in happen?", [["Sunday night","Good. It sets up the week."],["Friday after dinner","Good. A calm way to end the week."],["Saturday morning","Good. Coffee and 15 minutes."]])],
+  big:"Fifteen minutes a week keeps small things small.", tr:"Set up your first 15-minute check-in this week and use the 4 questions."},
+ {t:"Week 3: do it when it's hard", d:"Use your calm-down plan in a real fight", s:[
+  pT("Week 3 is the real test. It's easy to be calm on a good day. This week, use your calm-down plan in a real fight."),
+  pT("Your plan: notice the heat early, say the line, take 20 minutes, calm your body, come back and finish it."),
+  pQ("What usually stops you from using it?", [["I forget in the moment","Pick a word you both agree means “break.”"],["It feels like losing","Calming down is winning. You're protecting the relationship."],["She keeps going","Say it calmly and leave anyway. Then come back on time."]])],
+  big:"Calm on a hard day is what counts.", tr:"Next real fight, use your calm-down plan from start to finish."},
+ {t:"Week 4: ask her how it's going", d:"Ask what's different and what isn't", s:[
+  pT("Week 4: ask her straight. You've put in 3 weeks. Now find out what she's noticed, and what she hasn't."),
+  pT("Ask: “What's different, and what still isn't?” Then listen. Don't defend the parts she hasn't noticed yet."),
+  pQ("If she says nothing's different, what will you do?", [["Ask what she'd want to see","Good. That gives you a clear target."],["Feel hurt and argue","Breathe. Change takes longer than 30 days to see."],["Keep going anyway","That's the move."]])],
+  big:"Ask how it's going, and believe her answer.", tr:"Ask her: “What's different, and what still isn't?” Then listen."},
+ {t:"Repair after a fight, step by step", d:"Use the 5-step repair", s:[
+  pT("Every couple fights. The ones who last know how to repair. Here are 5 steps: calm down, come back, own your part, ask, fix."),
+  pT("Calm down: take your break. Come back: when you said you would. Own your part: plainly, no “but.” Ask: “What do you need from me?” Fix: do what she asks."),
+  pQ("Which step is hardest for you?", [["Coming back","Set a time and keep it. That's most of it."],["Owning my part","Find the small piece that's yours and start there."],["Asking what she needs","Ask anyway. Her answer is often smaller than you think."],["Following through","Do one thing she asked within 24 hours."]])],
+  big:"Calm down, come back, own it, ask, fix.", tr:"After your next fight, use all 5 steps."},
+ {t:"Your next chapter", d:"Pick what you keep doing", s:[
+  pT("You've done the whole program. That's real work, and you should be proud of yourself. Now decide what you keep doing."),
+  pP("Pick the habits you're keeping.", ["The 20-minute break","Repeating back","The weekly check-in","Owning it with no “but”","Keeping small promises","My 5 standards"], 3, "keep", "Good. Those are yours now."),
+  pQ("When will you check in with yourself again?", [["In a month","Good. Put it on your calendar."],["In 3 months","Good. Come back and take the quiz again."],["Every Sunday","Good. Read your standards and ask how you did."]])],
+  big:"Keep the habits that worked. Check back in.", tr:"Put a reminder on your calendar for your next check-in with yourself."}
+]};
+
+// ---------- Program content: When she says you're… ----------
+const PROG_NARC = {id:"narc", t:"She Says You're a Narcissist", grp:"she", d:"She's used the word, and you want to know what to do.", L:[
+ {t:"Don't argue the word", d:"Why debating the label makes it worse", disc:true, s:[
+  pT("She called you a narcissist. Maybe in a fight, maybe calmly, maybe more than once. Your first move is probably to prove her wrong. That's normal. It's also the move that makes it worse."),
+  pQ("What did you do when she said it?", [["Argued that I'm not","Most guys do. It feels like defending yourself. To her, it sounds like you're not hearing her."],["Said she's the narcissist","That turns it into a contest, and nobody wins that one."],["Went quiet or left","You avoided a blowup, but she's still left holding it alone."],["Asked what she meant","That's the strongest move there is. Keep doing it."]]),
+  pT("Here's what's usually going on. When a woman uses that word, she's rarely making a diagnosis. She's saying: “I don't feel cared about. It always comes back to you.” The word is her way of saying how bad it feels."),
+  pT("You can win the argument about the word and still lose her. If you prove you're not a narcissist, the thing that hurt her is still there. It just goes unsaid."),
+  pQ("What do you think she's actually upset about?", [["I don't apologize","That's a real one, and you can fix it. Lesson 5 shows you how."],["It always becomes about me","That's worth asking her about. Lesson 2 helps you see it."],["I don't listen","Then listening is your first move. Lesson 4 gives you the words."],["I'm different with other people than I am with her","That one hurts her a lot. Bring your best self home."],["I honestly don't know","Good. Then that's your question for her tonight."]])],
+  big:"Don't argue the word. Find out what she's pointing at.", tr:"Next time it comes up, say: “I'm not going to argue the word. Give me one example of when you felt that way, and I'll just listen.” Then listen. Don't explain, don't defend. Repeat back what you heard.", w:["Tonight","Next time it comes up","This weekend"]},
+ {t:"What she's probably seeing", d:"The 5 things women usually mean by that word", s:[
+  pT("When women use that word, they're usually pointing at the same handful of things. None of them make you a bad person. All of them hurt her, and all of them can change."),
+  pM("Tap any she's complained about.", ["Making it about you","No real apology","Flipping the blame","Needing to win","Nice in public, different at home"], "That's honest. Those are the things to work on, and the word stops mattering."),
+  pT("Pick the one she brings up most. That's where you start. You don't have to fix all five this week.")],
+  big:"Look at what she's seeing, and pick one to change.", tr:"Pick the one she brings up most, and catch yourself doing it once this week."},
+ {t:"Take the quiz", d:"Get your first thing to work on", s:[
+  pT("The quiz asks what you actually do, not what you are. Nine quick taps. It tells you what to work on first, in plain words."),
+  {k:"quiz"}],
+  big:"Work on what you do, one thing at a time.", tr:"Start the first lesson the quiz points you to."},
+ {t:"What to say tonight", d:"The script that stops the fight about the word", s:[
+  pT("Next time she says it, you have a choice. Argue the word, or find out what's behind it. One line does the second."),
+  pT("Say: “I'm not going to argue the word. Give me one example, and I'll just listen.” Then listen. Repeat back what you heard. Don't explain your side tonight."),
+  pQ("What's the hardest part of that for you?", [["Not defending myself","That's normal. Your side can wait for another day."],["Staying calm","Breathe out slowly while she talks. It helps."],["Not knowing what to say after","Just say: “Thanks for telling me. I'm going to think about that.”"]])],
+  big:"Ask for one example, and just listen.", tr:"When it comes up, say: “I'm not going to argue the word. Give me one example, and I'll just listen.”", w:["Tonight","Next time it comes up","This weekend"]},
+ {t:"Owning one thing, no “but”", d:"The 3-part apology", s:[
+  pT("A real apology has 3 parts: what I did, how it hit you, what I'll do instead. No “but” anywhere. A “but” cancels everything before it."),
+  pT("Example: “I talked over you at dinner. That made you feel like you didn't matter. Next time I'm going to let you finish.” Then stop talking."),
+  pQ("Which part do you usually skip?", [["How it hit her","That's the part that shows you understand. Don't skip it."],["What I'll do instead","Without it, she expects it to happen again."],["I add a “but”","Cut it. Save your side for another day."],["I don't really apologize","Then start with one small thing this week."]])],
+  big:"What I did, how it hit you, what I'll do instead.", tr:"Pick one thing you did this week and give her the 3-part apology, no “but.”"},
+ {t:"30 days of proof", d:"Track one change daily, without telling her", s:[
+  pT("Words won't change what she thinks. 30 days of different behavior might. Pick one change and do it every day."),
+  pT("Don't tell her you're doing it. Don't ask if she noticed. Let her see it on her own. If you announce it, it turns into a show."),
+  pP("Pick your one change for 30 days.", ["Apologize with no “but”","Let her finish before I talk","Ask about her day and listen","Be the same at home as in public","Stop needing to win"], 1, "narc30", "Good. Do that every day for 30 days.")],
+  big:"Show it for 30 days. Don't announce it.", tr:"Start your 30 days today. Do your one change once before bed."},
+ {t:"If you still think she's wrong", d:"How to disagree without dismissing her", s:[
+  pT("Maybe you've looked hard and you still think she's wrong about some of it. That's allowed. You can disagree without telling her she's crazy or brushing her off."),
+  pT("Say: “I see some of it differently, and I still want to understand how it feels to you.” Disagreeing respectfully keeps the door open."),
+  pQ("Would talking to a counselor on your own help?", [["Maybe","A counselor on your own can help you sort out what's yours and what isn't."],["I don't need one","That's your call. Keep doing the work either way."],["Yes","Good. Look for one who works with men. It's a strong move."]])],
+  big:"You can disagree without dismissing her.", tr:"Next time you disagree, say: “I see it differently, and I still want to understand how it feels to you.”"}
+]};
+const PROG_IMM = {id:"imm", t:"She Says You're Emotionally Immature", grp:"she", d:"You shut down, blow up, joke it off, or don't follow through.", L:[
+ {t:"What she usually means", d:"The 6 things women usually mean by it", disc:true, s:[
+  pT("When she says you're emotionally immature, it stings. It sounds like she's calling you a kid. She's usually pointing at a few specific habits, and you can change every one of them."),
+  pT("The 6 she usually means: shutting down, blowing up, joking it off, avoiding hard talks, needing her to manage your moods, and not following through."),
+  pQ("How did it feel when she said it?", [["Like an insult","That's fair. Look past the word to the habits she means."],["Like she might be right","That's honest. That's where change starts."],["Confusing","Then lesson 2 will help you see which ones she means."]])],
+  big:"Look past the word to the habits she means.", tr:"Ask her: “When you said that, which thing were you thinking of?” Then listen."},
+ {t:"Which ones are yours?", d:"Tap the ones you do, and pick one to start", s:[
+  pT("Be honest. Nobody sees this but you. Most men do two or three of these. That's normal, and it's fixable."),
+  pM("Tap the ones you do.", ["Shutting down","Blowing up","Joking it off","Avoiding hard talks","Needing her to manage my moods","Not following through"], "Good. Being honest about it is the first rep."),
+  pP("Which one do you want to start with?", ["Shutting down","Blowing up","Joking it off","Avoiding hard talks","Needing her to manage my moods","Not following through"], 1, "imm1", "Good. Start there. One at a time.")],
+  big:"Pick one habit and start there.", tr:"Watch for your one habit today. Just notice it when it happens."},
+ {t:"Take the quiz", d:"Confirm where to start", s:[
+  pT("The quiz asks what you actually do. It checks your pick and tells you where to start, in plain words."),
+  {k:"quiz"}],
+  big:"Work on what you do, one thing at a time.", tr:"Start the first lesson the quiz points you to."},
+ {t:"Calming down without leaving", d:"The 20-minute break", s:[
+  pT("Blowing up and walking out both leave her alone in the middle of a fight. The 20-minute break gives you space and tells her you're coming back."),
+  pT("Say: “I'm getting heated. I need 20 minutes. I'll come back and finish this.” Then walk, breathe, get water. Don't rehearse the fight. Come back on time."),
+  pQ("What will you do with your 20 minutes?", [["Take a walk","Good. Moving helps your body settle."],["Sit in the truck","Fine. Breathe slowly and don't replay it."],["Shower","Good. Cool water helps."],["Scroll my phone","Try something that calms you instead."]])],
+  big:"Take a break, then come back and finish it.", tr:"Next time you're heated, say the line, take 20 minutes, and come back."},
+ {t:"When she's upset, don't fix it or run from it", d:"Ask what she needs", s:[
+  pT("When she's upset, most men either fix it fast or get out. Both end the conversation before she's ready. She usually wants you to stay with her."),
+  pT("Use one line: “That sounds hard. Do you want me to help, or just listen?” Then do what she says."),
+  pQ("What do you usually do when she's upset?", [["Fix it","Ask first. Sometimes she just wants you there."],["Leave or go quiet","Stay a little longer than feels comfortable."],["Get upset too","Breathe. Her feelings don't have to become yours."],["Ask what she needs","That's it. Keep doing that."]])],
+  big:"Ask if she wants help or just someone to listen.", tr:"Next time she's upset, say: “That sounds hard. Do you want me to help, or just listen?”"},
+ {t:"Small promises kept", d:"Pick 3 small things to do without being reminded", s:[
+  pT("Following through is one of the clearest signs of a grown man. Big promises don't build trust. Small things done without a reminder do."),
+  pP("Pick 3 things to do this week without being reminded.", ["Take out the trash","Handle a kid routine","Make a call I've been putting off","Fix something around the house","Plan a night out","Clean up after dinner"], 3, "imm3", "Good. Those 3, this week, no reminders."),
+  pT("If she has to remind you, it doesn't count yet. Set a phone reminder for yourself instead.")],
+  big:"Small things done without a reminder build trust.", tr:"Do the first of your 3 things today, before she has to ask."},
+ {t:"The weekly check-in", d:"Ask how you did this week", s:[
+  pT("Grown men ask for feedback and use it. Once a week, ask her how you did. Keep it short and calm."),
+  pT("Ask every Sunday: “How did I do this week? What's one thing I could do better?” Listen. Thank her. Don't argue with her answer."),
+  pQ("How do you feel about asking?", [["Nervous","Normal. Her answer helps you, even when it stings."],["Ready","Good. Make it a Sunday habit."],["She'll think it's weird","Maybe at first. After a few weeks it'll feel normal."]])],
+  big:"Ask how you did, and use what she says.", tr:"This Sunday, ask: “How did I do this week? What's one thing I could do better?”", w:["Sunday","This weekend","Tonight"]}
+]};
+const PROG_ABUSE = {id:"abuse", t:"She Says You're Abusive", grp:"she", d:"She's said it, or she's scared of you.", safetyFirst:true, L:[
+ {t:"Stop and take this seriously", d:"This isn't a debate", disc:true, s:[
+  pT("If she's called you abusive, or she's afraid of you, stop. This isn't a debate about the word. If she's afraid of you, that's the answer."),
+  pT("This program won't teach you how to win her back. It will help you look at what you're doing and get real help to stop."),
+  pQ("How are you feeling right now?", [["Defensive","That's normal. Stay with it anyway. Keep reading."],["Ashamed","Shame alone doesn't change anything. Action does. Keep going."],["Ready to look at it","Good. That's the strongest place to start."]])],
+  big:"If she's afraid of you, that's the answer.", tr:"Today, don't argue with her about it. Give her space if she asks for it."},
+ {t:"What abuse includes", d:"It goes past hitting", s:[
+  pT("Abuse goes past hitting. It's anything used to scare or control her. Look at this list honestly. Nobody sees your answers but you."),
+  pM("In the last year, have you done any of these? Tap all that apply.", ["Scared her on purpose","Broken or thrown things","Threatened her or the kids","Checked her phone or tracked her","Controlled the money or who she sees","Used the kids against her","None of these"], "Thank you for being honest.", true)],
+  big:"Abuse is anything used to scare or control her.", tr:"If any of these fit, call 1-800-799-7233 this week and ask about programs for men who want to stop."},
+ {t:"The excuses that keep it going", d:"The common ones, and why they don't hold", s:[
+  pT("Every man who's hurt someone has a reason it wasn't really his fault. Those reasons are what keep it going."),
+  pM("Tap any you've told yourself.", ["She pushed my buttons","I never hit her","I was drunk","She does it too","I was stressed","It wasn't that bad"], "Seeing the excuse is how you stop hiding behind it."),
+  pT("Whatever she did, how you react is yours. Stress and drinking explain it. They don't excuse it.")],
+  big:"Whatever she did, how you react is yours.", tr:"Next time an excuse comes up in your head, name it and drop it."},
+ {t:"What to do right now", d:"How to act while you get help", s:[
+  pT("Right now, the most important thing is that she feels safe. That means some hard things for you."),
+  pT("If she asks for space, give it. Stop checking up on her. Don't punish her with coldness or anger. Don't get friends or family to take your side. Keep the kids out of it."),
+  pQ("Which of these will be hardest?", [["Giving her space","It feels like losing her. It's what gives her room to feel safe."],["Not checking up on her","Delete the tracking. Put the phone down."],["Not getting others on my side","Talk to a counselor instead of recruiting people."],["Keeping the kids out of it","They need you calm. Never use them as messengers."]])],
+  big:"Her safety comes first, even when it's hard for you.", tr:"Pick the hardest one and do it today."},
+ {t:"Getting real help", d:"What a program for men looks like", s:[
+  pT("An abuse intervention program is a group for men who want to stop. It's usually weekly, led by trained people, and focused on what you do and why."),
+  pT("Couples counseling usually isn't the right first step when there's abuse. It can make things less safe for her. Your work comes first, on your own."),
+  pQ("What's stopping you from getting help?", [["Not sure where to look","Call 1-800-799-7233 or visit thehotline.org. They'll point you to programs."],["Embarrassed","Plenty of men go. Getting help is a strong move."],["Don't think I need it","If she's afraid of you, you need it."]])],
+  big:"Your work comes first, with real help.", tr:"Call 1-800-799-7233 or visit thehotline.org and ask about a program near you."},
+ {t:"Trust takes time, and she decides", d:"Changing is your job. Staying is hers.", s:[
+  pT("You might change and she might still leave. That's her choice to make. Changing is your job. Whether she stays is hers."),
+  pT("Do the work because it's right, and because the next person in your life deserves a safe man too. Don't do it as a deal to keep her."),
+  pQ("How does that sit with you?", [["Hard to hear","It is. It's still true."],["I'll do the work anyway","That's the right answer."],["I'm afraid she'll leave","That's real. Focus on what you can control."]])],
+  big:"Changing is your job. Whether she stays is hers.", tr:"Write down one reason to change that has nothing to do with keeping her."}
+]};
+
+// ---------- Program content: Tools ----------
+const PROG_CALM = {id:"calm", t:"Calm Under Pressure", grp:"tools", d:"For when you get heated or go silent in fights.", L:[
+ {t:"Why you blow up or check out", d:"What happens in your body", s:[
+  pT("When a fight heats up, your body goes into alarm mode. Heart rate up, breathing fast, hearing narrows. Some men fight. Some men freeze or leave. Either way, nobody's thinking clearly."),
+  pQ("Which one are you?", [["I blow up","Then you need to catch it earlier. Lesson 4 helps."],["I check out","Then you need to stay in it. Lesson 3 helps."],["Both, depending","Most men are. Learn both moves."]]),
+  pT("Your body does this on its own. The good news is you can train it to calm down faster.")],
+  big:"When your body is flooded, calm it first.", tr:"Next time it gets heated, notice your heart rate. Just notice it."},
+ {t:"The 20-minute break", d:"How to take a break the right way", s:[
+  pT("It takes about 20 minutes for your body to settle after it's flooded. A real break gives you that time."),
+  pT("Say the line: “I'm getting heated. I need 20 minutes. I'll come back and finish this.” Then go. Walk, breathe, get water. Don't rehearse the fight."),
+  pQ("What's the hardest part of taking a break?", [["Saying the line","Practice it out loud once today. It gets easier."],["Not replaying the fight","Do something with your hands, like dishes or a walk."],["She doesn't want me to leave","Agree on the break when you're both calm."]])],
+  big:"Say the line, take 20 minutes, come back.", tr:"Tell her when you're both calm: “If I ever need a break, I'll say so and come back in 20 minutes.”"},
+ {t:"Coming back to finish it", d:"Staying in the conversation", s:[
+  pT("Going quiet feels like keeping the peace. To her, it feels like being left alone in it. The break only works if you come back."),
+  pT("When you come back, start with: “I'm calmer now. I want to hear you.” Then listen first. Don't pick up where the fight left off."),
+  pQ("What usually happens after you go quiet?", [["We never finish it","Then it keeps coming back. Finish it this time."],["She chases me","That's because she doesn't know if you're coming back. Tell her when."],["I come back, but late","Set a time and keep it."]])],
+  big:"The break only works if you come back.", tr:"After your next break, come back on time and say: “I'm calmer now. I want to hear you.”"},
+ {t:"Cooling off in the moment", d:"Quick ways to settle your body", s:[
+  pT("You won't always be able to leave. These help in the moment: breathe out longer than you breathe in, unclench your jaw, drop your shoulders, lower your voice on purpose."),
+  pQ("Which one could you try?", [["Long breaths out","Good. In for 4, out for 6."],["Lower my voice","Good. Calm is contagious."],["Relax my jaw and shoulders","Good. Your body tells your brain it's safe."],["Sit down","Good. It's hard to stay heated sitting down."]]),
+  pT("Do one of these as soon as you notice the heat. The earlier, the better.")],
+  big:"Breathe out longer, speak lower, sit down.", tr:"Next time you feel the heat, breathe in for 4 and out for 6, three times."},
+ {t:"Stress from work, not her", d:"Don't bring it home on her", s:[
+  pT("A lot of fights at home start with stress from somewhere else. Work, money, traffic. You walk in already on edge, and the first small thing sets you off."),
+  pT("Give yourself 10 minutes before you walk in. Sit in the truck, breathe, let the day go. Then tell her: “Rough day. It's not about you. Give me a few minutes.”"),
+  pQ("Where does most of your stress come from?", [["Work","Then the 10 minutes before you walk in matters most."],["Money","Talk about it at a calm time, together."],["The kids","Take turns with her. Don't tough it out alone."],["Everything at once","Then rest matters. Look at what you can drop."]])],
+  big:"Let the day go before you walk in.", tr:"Today, sit for 10 minutes before you walk in the door."},
+ {t:"Your calm-down plan", d:"Put it all together", s:[
+  pT("Your plan has 4 parts: notice the heat early, cool off in the moment, take a break if you need one, come back and finish it."),
+  pP("Pick your go-to moves.", ["Long breaths out","Lower my voice","The 20-minute break","A walk","Sit in the truck","Cold water on my face"], 3, "calmplan", "That's your plan. Use it the next time it gets hot."),
+  pT("Tell her your plan, so she knows what's happening when you use it.")],
+  big:"Have a plan before the fight starts.", tr:"Tell her your calm-down plan at a calm time this week."}
+]};
+const PROG_AWAY = {id:"away", t:"Why She's Pulling Away", grp:"tools", d:"She's gone quiet, distant or done arguing.", L:[
+ {t:"Quiet doesn't mean fine", d:"What her silence usually means", s:[
+  pT("If she's stopped arguing, it might feel like things got better. Often it means she's tired. She's stopped trying because trying didn't work."),
+  pQ("What's changed lately?", [["She talks to me less","Worth noticing. Ask her about it gently."],["She stopped complaining","That can be a warning sign. Don't ignore it."],["She seems far away","Then closing the gap matters. Keep going."],["Not sure","Watch this week. Notice how much she shares."]]),
+  pT("Don't panic, and don't pretend it's fine. Start paying attention.")],
+  big:"Quiet often means she's tired.", tr:"This week, notice how often she starts a conversation with you."},
+ {t:"She's tired of carrying it", d:"The weight she's been holding", s:[
+  pT("A lot of women pull away when they've carried the relationship for too long. The planning, the remembering, the hard talks. Eventually they run out."),
+  pM("Tap what she's probably been carrying.", ["The house","The kids' schedules","Planning time together","Starting hard talks","Keeping the peace","Remembering everything"], "That's a lot. Now take one off her plate."),
+  pT("Taking it over completely means she doesn't have to think about it anymore.")],
+  big:"She pulls away when she's carried it too long.", tr:"Take one thing she carries and own it completely this week."},
+ {t:"What she stopped asking for", d:"The asks that went quiet", s:[
+  pT("Think about what she used to ask for. Date nights, help with something, time to talk. When she stops asking, she's given up on getting it."),
+  pQ("What did she used to ask for?", [["Time together","Plan it yourself this week."],["Help around the house","Do it without being asked."],["Talking about us","Start the talk yourself."],["Affection","Hug her with no agenda."]]),
+  pT("Give her what she stopped asking for, without making a big deal of it.")],
+  big:"Give her what she stopped asking for.", tr:"Do one thing she used to ask for, without being asked."},
+ {t:"Closing the gap this week", d:"Small moves that bring you closer", s:[
+  pT("Closing the gap happens in small moves, every day. Big gestures without the daily stuff don't last."),
+  pP("Pick 3 for this week.", ["Ask about her day and listen","Put my phone away at dinner","A 10-minute talk before bed","Plan a date","Hug her for no reason","Take something off her plate"], 3, "awaygap", "Good. Three small moves, every day this week."),
+  pT("Don't expect her to notice right away. Keep going.")],
+  big:"Small moves every day close the gap.", tr:"Do one of your 3 moves today."},
+ {t:"What not to do", d:"Push, sulk, guilt", s:[
+  pT("When she pulls away, some men push harder, some sulk, some guilt her. All three push her further away."),
+  pQ("Which one do you tend to do?", [["Push for answers","Back off a little. Pressure makes her pull away more."],["Sulk","She can feel it. It makes her responsible for your mood."],["Guilt her","“After everything I do” makes her feel managed."],["None of these","Good. Keep it steady."]]),
+  pT("Stay steady and warm. Keep doing your small moves. Let her come back on her own time.")],
+  big:"Don't push, sulk or guilt. Stay steady.", tr:"Catch yourself once this week before you push, sulk or guilt."},
+ {t:"The talk to have", d:"How to bring it up", s:[
+  pT("After a few weeks of steady effort, have the talk. Keep it short and calm, and make it about her."),
+  pT("Say: “I've noticed you seem far away. I think I've let you carry too much. I want to do better. What would help?” Then listen. Don't defend."),
+  pQ("How do you think she'll respond?", [["Relieved","Good. Let her talk."],["Guarded","That's fair. Keep showing up."],["Upset","Listen. She's letting you in, even if it's hard."]])],
+  big:"Ask what would help, then listen.", tr:"When the time is right, have the talk using the script."}
+]};
+const PROG_WORK = {id:"work", t:"Is This Relationship Working?", grp:"tools", d:"For when you're unsure whether to stay.", L:[
+ {t:"Good days vs. the pattern", d:"Look at the pattern, not one day", s:[
+  pT("Every relationship has good days and bad days. One bad week doesn't decide anything. The question is the pattern over months."),
+  pQ("Over the last few months, how have most weeks felt?", [["Mostly good","Then you may just be in a hard season."],["Mixed","Normal. Look at what makes the good weeks good."],["Mostly hard","Then it's worth looking closer. Keep going."]]),
+  pT("Don't decide on a bad night. Decide on a calm day, after you've looked at the whole picture.")],
+  big:"Decide on the pattern, never on one bad night.", tr:"This week, keep track of each day: good, okay or hard."},
+ {t:"What you've actually tried", d:"Be honest about the effort", s:[
+  pT("Before deciding it doesn't work, look at what you've actually tried. Not what you meant to try. What you did."),
+  pM("Tap what you've really tried.", ["Listening until she felt understood","Owning my part","Doing more at home","Weekly time together","Counseling","Asking her what would help"], "Good. Anything you haven't tried is still on the table."),
+  pT("If you haven't really tried much yet, start there before you decide.")],
+  big:"Try the real things before you decide.", tr:"Pick one thing you haven't tried and do it this week."},
+ {t:"Is it you, her, or both?", d:"Sort out whose part is whose", s:[
+  pT("Most problems are both. But sometimes most of it is one person. Being honest about which helps you decide."),
+  pQ("If you're honest, how much of the problem is yours?", [["Most of it","Then you have the most power to change it."],["About half","Normal. Work on your half."],["Very little","Maybe. Ask a friend you trust if they agree."],["I don't know","A counselor can help you see it."]]),
+  pT("Work on your part first. You'll see more clearly once your side is clean.")],
+  big:"Clean up your side, then look at the rest.", tr:"Write down your part in the last big fight."},
+ {t:"What it's costing you both", d:"The price of staying the same", s:[
+  pT("Staying stuck costs something. Your health, your peace, the kids, your energy. Leaving costs something too. Look at both honestly."),
+  pM("Tap what staying stuck is costing.", ["My sleep","My health","The kids feel the tension","My work","Her happiness","My happiness"], "That's real. It's worth doing something about, either way."),
+  pT("Whatever you decide, staying stuck is the most expensive choice.")],
+  big:"Staying stuck costs the most.", tr:"Decide one thing you'll change this week, whatever you decide long term."},
+ {t:"Staying for the right reasons", d:"Why you're staying matters", s:[
+  pT("Some reasons to stay are strong: you love her, you're both trying, there's real good between you. Some are weak: fear, guilt, not wanting to start over."),
+  pQ("What's your main reason for staying?", [["I love her","Strong reason. Act on it every day."],["The kids","Real reason. Kids do best with calm parents, together or apart."],["I'm afraid to be alone","Worth being honest about. It's not enough on its own."],["Money","Real concern. Talk to someone you trust about it."]]),
+  pT("If your reasons are weak, that doesn't mean leave. It means look closer.")],
+  big:"Stay for strong reasons.", tr:"Write down your top 3 reasons for staying. Be honest."},
+ {t:"If you decide to leave, do it right", d:"Ending it like a man", s:[
+  pT("If you decide to leave, how you do it matters. For her, for the kids and for you. Leave with respect."),
+  pT("Tell her face to face. Don't blame. Don't get others on your side. Keep the kids out of it. Get help with money and custody from people who know."),
+  pQ("If it came to that, what would be hardest?", [["Telling her","Plan what you'll say. Keep it short and kind."],["The kids","Get help from a family counselor. Keep them out of the middle."],["Money","Talk to a professional early."],["Being alone","That's real. Lean on friends."]])],
+  big:"If you leave, leave with respect.", tr:"Whatever you're leaning toward, don't decide this week. Just think it through."},
+ {t:"Your 7-day look at it", d:"A week of honest looking", s:[
+  pT("For the next 7 days, don't decide anything. Just look. Notice the good, the hard, and what you're doing."),
+  pT("Each night, ask yourself: Was today good, okay or hard? What did I do to help or hurt? What did she do? Write one line."),
+  pQ("After 7 days, what will you do?", [["Decide to keep working at it","Good. Pick a program and start."],["Talk to a counselor","Good. It helps to have someone outside it."],["Have an honest talk with her","Good. Start with your part."]])],
+  big:"Look for 7 days before you decide.", tr:"Each night this week, write one line: good, okay or hard, and why."}
+]};
+const PROG_DATE = {id:"dategm", t:"Dating Like a Grown Man", grp:"tools", d:"For single men dating at any age.", L:[
+ {t:"Know what you want before you date", d:"Decide before you start", s:[
+  pT("A lot of men date to figure out what they want. That wastes your time and hers. Decide what you're looking for first."),
+  pQ("What are you looking for?", [["Something serious","Then say so early. The right woman will appreciate it."],["Not sure yet","Then take a month and figure it out first."],["Something casual","Be honest about that up front."]]),
+  pT("Write down 3 things you need in a partner, and 3 things you won't put up with.")],
+  big:"Know what you want before you date.", tr:"Write down 3 things you need and 3 you won't put up with."},
+ {t:"Don't waste her time", d:"Be honest early", s:[
+  pT("If you know it's not going anywhere, tell her. Stringing a woman along because it's easy is a waste of her time."),
+  pQ("Have you ever kept seeing someone you knew wasn't right?", [["Yes","Most men have. Next time, say so sooner."],["No","Good. Keep that standard."],["I'm doing it now","Then this week's the time to be honest."]]),
+  pT("Being clear is kind, even when it's awkward.")],
+  big:"Being clear is kind.", tr:"If you're seeing someone who isn't right, tell her kindly this week."},
+ {t:"Moving too fast", d:"Slow down and see who she is", s:[
+  pT("Moving too fast feels good. It also means you skip seeing who someone really is. Slow down."),
+  pQ("Do you tend to move fast?", [["Yes","Slow it down. Give it a few months before big moves."],["Sometimes","Notice when you start rushing."],["No","Good. Keep watching how she treats people."]]),
+  pT("Watch how she handles stress, how she treats waiters, how she fights. That tells you more than chemistry.")],
+  big:"Slow down long enough to see who she is.", tr:"On your next date, watch how she treats other people."},
+ {t:"Saying what you mean", d:"No games, no ghosting", s:[
+  pT("Games and ghosting make dating worse for everyone. Say what you mean. If you're interested, say so. If you're not, say so."),
+  pQ("Which one have you done?", [["Ghosted someone","Next time send a short, kind text instead."],["Played it cool on purpose","Just be direct. It's more attractive."],["Neither","Good. Keep it that way."]]),
+  pT("A short message works: “I enjoyed meeting you, but I don't think we're a match. I wish you well.”")],
+  big:"Say what you mean. No games, no ghosting.", tr:"Next time you're not interested, send a short, kind message."},
+ {t:"Spotting a woman who fits your life", d:"Look past chemistry", s:[
+  pT("Chemistry matters. But a woman who fits your life shares your values, wants the same future and treats you well on hard days."),
+  pM("Tap what matters most to you.", ["Kindness","Wants kids, or doesn't, like me","Good with money","Calm in a fight","Same faith or values","Gets along with my family"], "Look for those, and let chemistry come with them."),
+  pT("Ask about the future early. It saves both of you time.")],
+  big:"Look for a woman who fits your life.", tr:"On your next date, ask one question about what she wants in the future."},
+ {t:"Being someone she can count on", d:"Do what you say", s:[
+  pT("In dating, the man who does what he says stands out. Show up on time. Call when you said you would. Follow through on small plans."),
+  pQ("How reliable are you in dating?", [["Very","Good. That's rare and it matters."],["Pretty good","Tighten it up. Small things count."],["Not very","Start with one: always show up on time."]]),
+  pT("Consistency is what turns dating into a relationship.")],
+  big:"Do what you say, every time.", tr:"This week, do exactly what you say you'll do, every time."},
+ {t:"Ending it like a man", d:"Kind, clear and in person when you can", s:[
+  pT("Ending it well matters. Don't disappear. Don't blame. Be kind and clear, and do it in person or on a call if you've been dating a while."),
+  pT("Say: “I've enjoyed our time, but I don't see this going where I want. I wanted to tell you honestly.” Then let her respond."),
+  pQ("How have you ended things before?", [["Faded out","Next time, say it directly."],["Ended it in a text","Fine early on. After a while, call."],["Face to face","Good. That's respect."]])],
+  big:"End it kindly and clearly.", tr:"If you need to end something, plan what you'll say and do it this week."}
+]};
+const PROGRAMS = [PROG_MAIN, PROG_NARC, PROG_IMM, PROG_ABUSE, PROG_CALM, PROG_AWAY, PROG_WORK, PROG_DATE];
+
+// ---------- Programs: disclaimer, safety screen, quiz, player ----------
+const DISCLAIMER = "This isn’t a diagnosis. It can’t tell you whether you are or aren’t a narcissist, abusive or anything else. Only a licensed professional who knows you can do that. What this shows you is what to work on first. This app is coaching, not counseling or therapy.";
+const SAFETY_P = ["Some of what you tapped is more than an app can fix, and that’s not a judgment. It means you need real help, and getting it is a strong move.","If she’s in danger right now, call 911.","For help stopping: look for an abuse intervention program near you, or a counselor who works with men on anger and control. The National Domestic Violence Hotline’s site, thehotline.org, has a page on intervention programs. Their number is 1-800-799-7233.","While you get help: if she’s asked for space, give it. Don’t check up on her, and keep the kids out of it.","You can keep using the app alongside real help, but not instead of it."];
+const HOTLINE = "https://www.thehotline.org";
+const discBox = () => `<div class="disc">${esc(DISCLAIMER)}</div>`;
+const safetyHTML = (goAttr) => `<div class="safetyc">${SAFETY_P.map((p,i)=>`<p${i===1?' class="sf911"':""}>${esc(p)}</p>`).join("")}</div><a class="btn big wide" href="${HOTLINE}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Find help near me</a><button class="btn ghost wide" style="margin-top:8px" ${goAttr}>I understand, keep going</button>`;
+const pgS = () => (S.pg = S.pg || {done:{}, ans:{}, picks:{}, score:{me:[], her:[]}, health:[]});
+const progById = id => PROGRAMS.find(p=>p.id===id);
+const plKey = (id,i) => "p:"+id+":"+i;
+
+// ---------- Quiz: What should I work on first? ----------
+const AREAS = {C:"Calm down", S:"Stay in it", L:"Listen", O:"Own it", U:"Show up", T:"Trust"};
+const AREA_TXT = {C:"Start with calming down before you react. That one change makes every other talk easier.", S:"Start with staying in the conversation. Going quiet feels like keeping the peace, but to her it feels like being left alone in it.", L:"Start with listening until she feels understood. Fixing and explaining can wait.", O:"Start with owning your part, with no ‘but.’ It’s the fastest way to calm a fight down.", U:"Start with following through. Small things done without a reminder build more trust than big promises.", T:"Start with trust. Anything you’d hide from her is already hurting the relationship.", ALL:"You’re doing a lot right. Ask her: ‘What’s one thing I could do better this month?’ Her answer is your starting point."};
+const AREA_GO = {C:["calm",0], S:["calm",2], L:["main",6], O:["narc",4], U:["imm",5], T:["main",12], ALL:["main",0]};
+const QZQ = [
+ {q:"When she brings up a problem, I usually…", o:[["Explain my side","L"],["Go quiet or leave the room","S"],["Get loud","C"],["Try to fix it fast","L"],["Listen and ask questions",""]]},
+ {q:"After a fight, I usually…", o:[["Wait for it to blow over","S"],["Bring up what she did wrong","O"],["Say sorry to end it, then it happens again","U"],["Come back and talk it through",""]]},
+ {q:"When I apologize, I…", o:[["Usually add a “but”","O"],["Rarely apologize","O"],["Say what I did and what I’ll do differently",""]]},
+ {q:"When I’m stressed, I…", o:[["Snap at her or the kids","C"],["Disappear into my phone, TV or games","S"],["Hold it in until it blows","C"],["Tell her what’s going on",""]]},
+ {q:"Who keeps track of what the house and kids need?", o:[["Mostly her","U"],["About even",""],["Mostly me",""],["No house or kids yet",""]]},
+ {q:"When I say I’ll do something, I…", o:[["Do it",""],["Mean to, but forget","U"],["Do it after she reminds me more than once","U"]]},
+ {q:"If she looked through your phone, would she find anything that would hurt her?", o:[["Yes","T"],["Not sure","T"],["No",""]]},
+ {q:"In the last year, have you done any of these in an argument? Tap all that apply.", multi:true, o:[["Grabbed, pushed or blocked her",""],["Thrown or broken things",""],["Threatened her, or threatened to take the kids",""],["Checked her phone or tracked her without asking",""],["Controlled the money or who she sees",""],["None of these",""]]},
+ {q:"Has she told you she’s scared of you?", o:[["Yes",""],["No",""],["Not sure",""]]}
+];
+let QZ_ = null; // {i, a:[], safety:false, after}
+function quizResult(a){
+  const cnt = {}, first = {};
+  a.forEach((v,qi)=>{ const Q = QZQ[qi]; if (Q.multi || v==null) return; const ar = Q.o[v] && Q.o[v][1]; if (!ar) return; cnt[ar] = (cnt[ar]||0)+1; if (first[ar]==null) first[ar] = qi; });
+  const order = Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x] || first[x]-first[y]);
+  return {top: order[0]||"ALL", second: order[1]||null, note: a[8]===2};
+}
+function openQuiz(){ QZ_ = {i:-1, a:[], safety:false}; quizRender(); }
+function quizRender(){
+  const q = QZ_;
+  if (q.safety) return openOv(`<p class="kick">Before you go on</p><h2>Get real help</h2>${safetyHTML('data-qz2="safeok"')}`);
+  if (q.i<0) return openOv(`<p class="kick">The quiz</p><h2>What should I work on first?</h2>${discBox()}<p>Nine quick taps about what you actually do. Nobody sees your answers but you.</p><button class="btn big wide" data-qz2="next">Start</button>`);
+  if (q.i>=QZQ.length) return quizResults();
+  const Q = QZQ[q.i], v = q.a[q.i];
+  const sel = i => Q.multi ? (v||[]).includes(i) : v===i;
+  openOv(`<div class="pzhead"><button class="iconbtn" data-qz2="back" aria-label="Back">${ic("back")}</button><div class="pzbar">${QZQ.map((_,j)=>`<i class="${j<=q.i?"on":""}"></i>`).join("")}</div></div><p class="kick">Question ${q.i+1} of ${QZQ.length}</p><h2>${esc(Q.q)}</h2><div class="obcards">${Q.o.map((o,i)=>`<button class="obcard" data-qza="${i}" aria-pressed="${sel(i)}"><span>${esc(o[0])}</span></button>`).join("")}</div>${Q.multi?`<button class="btn wide" style="margin-top:14px" data-qz2="next" ${(v||[]).length?"":"disabled"}>Continue</button>`:""}`);
+}
+function quizResults(){
+  const R = quizResult(QZ_.a); S.quiz = {a:QZ_.a, top:R.top, second:R.second, note:R.note, d:today()};
+  if (PL) { const x = plSteps()[PL.s]; if (x && x.k==="quiz") pgS().done[plKey(PL.id,PL.i)] = today(); }
+  save();
+  const go = AREA_GO[R.top], P = progById(go[0]), L = P.L[go[1]];
+  openOv(`<p class="kick">Your first step</p><h2>Here's where to start</h2><div class="bigcard" style="text-align:left"><p style="font-size:19px">${esc(AREA_TXT[R.top])}</p></div>${R.second?`<p class="q">After that</p><p>${esc(AREA_TXT[R.second])}</p>`:""}${R.note?`<div class="note">Take that last question to her. Ask her, calmly: “Are you ever scared of me?” Then just listen.</div>`:""}
+   <div class="try"><b>Picked for you</b>${esc(P.t)} · Lesson ${go[1]+1}: ${esc(L.t)}</div>
+   ${freeDay() ? `<p class="muted">Your programs open when you join. For now, start Day 1.</p><button class="btn big wide" data-go="today">Start Day 1</button><button class="btn ghost wide" style="margin-top:8px" data-plgo="${go[0]}:${go[1]}">See my program</button>` : `<button class="btn big wide" data-plgo="${go[0]}:${go[1]}">Start here</button>${S.ob&&S.ob.date===today()&&!S.done.length?`<button class="btn ghost wide" style="margin-top:8px" data-go="today">Start Day 1 first</button>`:""}`}`);
+  try { confetti(50); } catch(e) {}
+}
+const pickedProg = () => S.quiz ? AREA_GO[S.quiz.top] : null;
+
+// ---------- Programs area ----------
+const PGRP = {main:["Main program","route","The 27-lesson program. You, her, the relationship, then 30 days."], she:["When she says you're…","alert","Narcissist, emotionally immature, or abusive."], tools:["Tools","wrench","Calm, pulling away, staying or going, dating."]};
+function progDone(id){ const P = progById(id), D = pgS().done; return P.L.filter((l,i)=>D[plKey(id,i)]).length; }
+function pickBadge(on){ return on ? `<span class="pickb">Picked for you</span>` : ""; }
+function progTile(P){ const pk = pickedProg(), dn = progDone(P.id), on = pk && pk[0]===P.id;
+  return `<button class="tile sm ${on?"picked":""}" data-prog="${P.id}" ${tcol(dn>=P.L.length?"check":P.grp==="she"?"alert":P.grp==="tools"?"wrench":"route")}><span class="ticon">${ic(dn>=P.L.length?"check":P.grp==="she"?"alert":P.grp==="tools"?"wrench":"route")}</span><b>${esc(P.t)}</b><span class="tbody">${dn>=P.L.length?"Finished ✓":dn?`${dn} of ${P.L.length} lessons`:P.L.length+" lessons"}</span>${pickBadge(on)}</button>`; }
+function openPrograms(){
+  const pk = pickedProg(), pg = pk && progById(pk[0]).grp;
+  openOv(backTo('data-go="courses"',"Strengthen") + `<h2>Programs</h2><p class="muted">Step-by-step programs. One short lesson a day.</p><div class="tiles">${Object.entries(PGRP).map(([g,[t,i,d]])=>`<button class="tile sm ${pg===g?"picked":""}" data-pgrp="${g}" ${tcol(i)}><span class="ticon">${ic(i)}</span><b>${esc(t)}</b><span class="tbody">${esc(d)}</span>${pickBadge(pg===g)}</button>`).join("")}${tileB('data-go="pquiz"',"question","What should I work on first?",S.quiz?"Take it again any time.":"Nine quick taps.")}</div>`);
+}
+function openPGroup(g){
+  if (g==="main") return openProgram("main");
+  openOv(backTo('data-go="programs"',"Programs") + `<h2>${esc(PGRP[g][0])}</h2>${g==="she"?discBox():""}<div class="tiles">${PROGRAMS.filter(p=>p.grp===g).map(progTile).join("")}</div>`);
+}
+let PPART = null;
+function openProgram(id, part){
+  const P = progById(id), pk = pickedProg(), D = pgS().done;
+  if (part!==undefined) PPART = part;
+  const back = P.grp==="main" ? backTo('data-go="programs"',"Programs") : backTo(`data-pgrp="${P.grp}"`, PGRP[P.grp][0]);
+  const row = i => { const l = P.L[i], dn = D[plKey(id,i)], on = pk && pk[0]===id && pk[1]===i;
+    return `<button class="lesbtn ${on?"picked":""}" data-plgo="${id}:${i}"><span class="ln ${dn?"on":""}">${dn?ic("check"):i+1}</span><span><b>${esc(l.t)}</b><br><span class="muted">${esc(l.d||"")}</span>${pickBadge(on)}</span></button>`; };
+  let body = "";
+  if (P.parts) {
+    if (PPART==null || PPART===undefined) {
+      const top = [["Start here",0],["Part 1: You, her, the relationship","p1"],["Part 2: Doing something about it",4]];
+      body = `<div class="tiles">${top.map(([t,k])=>{ const idxs = k==="p1" ? [1,2,3] : [k]; const tot = idxs.reduce((a,x)=>a+P.parts[x][2]-P.parts[x][1],0), dn = idxs.reduce((a,x)=>{ let c=0; for (let i=P.parts[x][1];i<P.parts[x][2];i++) if (D[plKey(id,i)]) c++; return a+c; },0), on = pk && pk[0]===id && idxs.some(x=>pk[1]>=P.parts[x][1] && pk[1]<P.parts[x][2]);
+        return `<button class="tile sm ${on?"picked":""}" data-ppart="${k}" ${tcol(dn>=tot?"check":"route")}><span class="ticon">${ic(dn>=tot?"check":"route")}</span><b>${esc(t)}</b><span class="tbody">${dn} of ${tot} lessons</span>${pickBadge(on)}</button>`; }).join("")}</div>`;
+    } else if (PPART==="p1") {
+      body = `<button class="link" data-ppart="">← ${esc(P.t)}</button><h3>Part 1</h3><div class="tiles">${[1,2,3].map(x=>{ const pr = P.parts[x], on = pk && pk[0]===id && pk[1]>=pr[1] && pk[1]<pr[2]; let dn=0; for (let i=pr[1];i<pr[2];i++) if (D[plKey(id,i)]) dn++;
+        return `<button class="tile sm ${on?"picked":""}" data-ppart="${x}" ${tcol(["","user","heart","home"][x])}><span class="ticon">${ic(["","user","heart","home"][x])}</span><b>${esc(pr[0].replace("Part 1, ",""))}</b><span class="tbody">${dn} of ${pr[2]-pr[1]} lessons</span>${pickBadge(on)}</button>`; }).join("")}</div>`;
+    } else { const pr = P.parts[+PPART]; body = `<button class="link" data-ppart="${+PPART>=1&&+PPART<=3?"p1":""}">← ${+PPART>=1&&+PPART<=3?"Part 1":esc(P.t)}</button><h3>${esc(pr[0])}</h3>`; for (let i=pr[1];i<pr[2];i++) body += row(i); }
+  } else body = P.L.map((l,i)=>row(i)).join("");
+  openOv(back + `<h2>${esc(P.t)}</h2><p class="muted">${esc(P.d)}</p>${P.grp==="she"?discBox():""}${P.safetyFirst&&(PPART==null)?`<div class="safetyc" style="margin-bottom:14px">${SAFETY_P.map((p,i)=>`<p${i===1?' class="sf911"':""}>${esc(p)}</p>`).join("")}<a class="btn wide" href="${HOTLINE}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Find help near me</a></div>`:""}` + body);
+}
+
+// ---------- Program lesson player ----------
+let PL = null; // {id, i, s, safe}
+function plSteps(){ const l = progById(PL.id).L[PL.i]; const st = []; if (l.disc) st.push({k:"disc"}); l.s.forEach(x=>st.push(x)); st.push({k:"big"},{k:"try"},{k:"done"}); return st; }
+function openPL(id, i){ if (freeDay()) return lockedScreen(); PPART = null; PL = {id, i, s:0, safe:false}; plRender(); }
+function plAns(k){ return pgS().ans[plKey(PL.id,PL.i)+":"+k]; }
+function plSet(k,v){ pgS().ans[plKey(PL.id,PL.i)+":"+k] = v; save(); }
+function plReady(x, s){
+  if (x.k==="q") return plAns(s)!=null;
+  if (x.k==="m") return (plAns(s)||[]).length>0;
+  if (x.k==="p") return (pgS().picks[x.save]||[]).length>0;
+  if (x.k==="r") { const a = x.save==="health" ? pgS().health : x.save==="me" ? pgS().score.me : []; return x.items.every((_,i)=>a[i]); }
+  if (x.k==="try") return !!PL.tc;
+  if (x.k==="safety" || x.k==="disc" || x.k==="t" || x.k==="big" || x.k==="quiz" || x.k==="herscore" || x.k==="summary") return true;
+  return true;
+}
+function rateRows(items, arr, attr){ return items.map((it,i)=>`<div class="rrow"><p>${esc(it)}</p><div class="rscale sm">${[1,2,3,4,5].map(n=>`<button ${attr}="${i}-${n}" aria-pressed="${arr[i]===n}">${n}</button>`).join("")}</div></div>`).join("") + `<div class="rlab"><span>Rarely</span><span>Almost always</span></div>`; }
+function plRender(){
+  const P = progById(PL.id), l = P.L[PL.i], st = plSteps(); if (PL.s>=st.length) PL.s = st.length-1;
+  const x = st[PL.s], s = PL.s, key = plKey(PL.id, PL.i);
+  let b = "";
+  if (PL.safe) b = `<p class="kick">Before you go on</p><h2>Get real help</h2>${safetyHTML('data-pls="ok"')}`;
+  else if (x.k==="disc") b = `<p class="kick">${esc(P.t)}</p><h2>Before you start</h2>${discBox()}`;
+  else if (x.k==="t") b = `${s===(l.disc?1:0)?`<p class="kick">${esc(P.t)} · Lesson ${PL.i+1}</p><h2>${esc(l.t)}</h2>`:`<p class="kick">${esc(l.t)}</p>`}<p class="bigread">${esc(x.x)}</p>`;
+  else if (x.k==="q") { const v = plAns(s); b = `<p class="kick">Tap one</p><h2>${esc(x.q)}</h2><div class="obcards">${x.o.map((o,i)=>`<button class="obcard" data-plq="${i}" aria-pressed="${v===i}"><span>${esc(o[0])}</span></button>`).join("")}</div>${v!=null&&x.o[v][1]?`<p class="reply">${esc(x.o[v][1])}</p>`:""}`; }
+  else if (x.k==="m") { const v = plAns(s)||[]; b = `<p class="kick">Tap all that apply</p><h2>${esc(x.q)}</h2><div class="obcards">${x.o.map((o,i)=>`<button class="obcard" data-plm="${i}" aria-pressed="${v.includes(i)}"><span>${esc(o)}</span></button>`).join("")}</div>${v.length&&x.r?`<p class="reply">${esc(x.r)}</p>`:""}`; }
+  else if (x.k==="p") { const v = pgS().picks[x.save]||[]; b = `<p class="kick">${x.n>1?`Pick up to ${x.n}`:"Pick one"}</p><h2>${esc(x.q)}</h2><div class="obcards">${x.o.map((o,i)=>`<button class="obcard" data-plp="${i}" aria-pressed="${v.includes(i)}"><span>${esc(o)}</span></button>`).join("")}</div>${v.length&&x.r?`<p class="reply">${esc(x.r)}</p>`:""}`; }
+  else if (x.k==="r") { const arr = x.save==="health" ? pgS().health : pgS().score.me; b = `<p class="kick">Be honest</p><h2>${esc(x.q)}</h2>${rateRows(x.items, arr, 'data-plr')}`; }
+  else if (x.k==="herscore") { const arr = pgS().score.her; b = `<p class="kick">Her numbers</p><h2>If she rated you, tap her numbers</h2><p class="muted">Skip this if she hasn't yet. You can come back.</p>${rateRows(SCORE6, arr, 'data-plh')}`; }
+  else if (x.k==="summary") { const me = pgS().score.me, her = pgS().score.her, hl = pgS().health;
+    const lows = HEALTH10.map((t,i)=>[t,hl[i]]).filter(z=>z[1]).sort((a,c)=>a[1]-c[1]).slice(0,2);
+    b = `<p class="kick">Side by side</p><h2>Where you stand</h2><div class="sbs"><div class="sbh"><span></span><b>You</b><b>Her</b></div>${SCORE6.map((t,i)=>`<div class="${her[i]&&me[i]&&her[i]<me[i]?"gap":""}"><span>${esc(t)}</span><b>${me[i]||"–"}</b><b>${her[i]||"–"}</b></div>`).join("")}</div>${lows.length?`<p class="q">Lowest in your health check</p>${lows.map(z=>`<p style="margin:4px 0">• ${esc(z[0])}</p>`).join("")}`:`<p class="muted">Do lesson 16 to see your health check here.</p>`}`; }
+  else if (x.k==="safety") b = `<p class="kick">The safety line</p><h2>When it's more than an app can fix</h2>${safetyHTML('data-pz-skip="1" data-plnext="1"')}`;
+  else if (x.k==="quiz") b = `<div class="tiles">${tileB('data-go="pquiz"',"question","Take the quiz",S.quiz?"You've taken it. Take it again any time.":"Nine quick taps.")}</div>${S.quiz?`<p class="reply">${esc(AREA_TXT[S.quiz.top])}</p>`:""}`;
+  else if (x.k==="big") { S.learned = S.learned||{}; if (!S.learned[key]) { S.learned[key] = {d:today(), name:"", idea:l.big, src:P.t}; save(); }
+    b = `<div class="bigcard"><span class="kick">Your big idea</span><p>${esc(l.big)}</p><span class="muted">Saved to What I've learned</span></div>`; }
+  else if (x.k==="try") { const W = l.w || ["Tonight","Next time it comes up","This weekend"];
+    b = `<p class="kick">Try it</p><h2>Your move</h2><div class="try"><b>Try it</b>${esc(l.tr)}</div><div class="obcards">${TRYA.map(([k,t])=>`<button class="obcard" data-plt="${k}" aria-pressed="${PL.tc===k}"><span>${esc(t)}</span></button>`).join("")}</div>${PL.tc==="try"?`<p class="q">When will you try it?</p><div class="chips">${W.map((w,i)=>`<button class="chip" data-plw="${i}" aria-pressed="${PL.tw===w}">${esc(w)}</button>`).join("")}</div>${PL.tw?`<p class="reply">Got it. Tonight's check-in will ask: did you try it?</p>`:""}`:PL.tc==="already"?`<p class="reply">Good. Keep doing it.</p>`:PL.tc==="not"?`<p class="reply">That's okay. It'll be here when you're ready.</p>`:""}`; }
+  else if (x.k==="done") { const D = pgS().done, first = !D[key]; if (first) { D[key] = today(); S.pts += 10; save(); }
+    const nl = P.L[PL.i+1], last = !nl;
+    b = celebBlock(last ? "Program finished!" : "Lesson done", last ? `You finished ${P.t}. That's real work.` : `${l.t} is done.`, null, first?10:0) + (nl ? tomorrowCard(nl.t, nl.d||"") : "") + `<div class="tiles">${nl?tileB(`data-plgo="${PL.id}:${PL.i+1}"`,"route","Next lesson",nl.t):""}${tileB(`data-prog="${PL.id}"`,"book","Back to the program",P.t)}</div>`;
+    if (first) { try { confetti(last?120:60); } catch(e) {} } }
+  const ready = PL.safe ? true : plReady(x, s);
+  const foot = PL.safe || x.k==="safety" || x.k==="done" ? "" : `<div class="pzfoot"><button class="btn" data-pln="1" ${ready?"":"disabled"}>Continue</button></div>`;
+  openOv(`<div class="pzhead"><button class="iconbtn" data-plb="1" aria-label="Back" ${s===0&&!PL.safe?"disabled":""}>${ic("back")}</button><div class="pzbar">${st.map((_,j)=>`<i class="${j<=s?"on":""}"></i>`).join("")}</div></div><div class="pzbody">${b}</div>${foot}`);
+}
+function plNext(){
+  const st = plSteps(), x = st[PL.s];
+  if (x && x.k==="m" && x.safe) { const v = plAns(PL.s)||[]; if (v.some(i=>x.o[i]!=="None of these") && !PL.safeShown) { PL.safe = true; PL.safeShown = true; return plRender(); } }
+  PL.s++; PL.safeShown = false; plRender(); $("ov").scrollTop = 0;
+}
+function progClick(t){
+  const d = t.dataset;
+  if (d.go==="programs") { openPrograms(); return true; }
+  if (d.go==="pquiz") { openQuiz(); return true; }
+  if (d.pgrp) { openPGroup(d.pgrp); return true; }
+  if (d.prog) { PPART = null; openProgram(d.prog); return true; }
+  if (d.ppart!==undefined && progById("main")) { PPART = d.ppart===""?null:d.ppart; openProgram("main"); return true; }
+  if (d.plgo) { const [id,i] = d.plgo.split(":"); openPL(id, +i); return true; }
+  // quiz
+  if (QZ_ && d.qz2) { if (d.qz2==="safeok") { QZ_.safety = false; QZ_.i++; }
+    else if (d.qz2==="next") { if (QZ_.i===7) { const v = QZ_.a[7]||[]; if (v.some(i=>i!==5)) { QZ_.safety = true; return quizRender(), true; } } QZ_.i++; }
+    else if (d.qz2==="back") QZ_.i = Math.max(-1, QZ_.i-1);
+    quizRender(); $("ov").scrollTop = 0; return true; }
+  if (QZ_ && d.qza!==undefined) { const Q = QZQ[QZ_.i], i = +d.qza;
+    if (Q.multi) { let v = QZ_.a[QZ_.i]||[]; v = Q.o[i][0]==="None of these" ? [i] : (v.includes(i) ? v.filter(x=>x!==i) : [...v.filter(x=>Q.o[x][0]!=="None of these"), i]); QZ_.a[QZ_.i] = v; return quizRender(), true; }
+    QZ_.a[QZ_.i] = i;
+    if (QZ_.i===8 && i===0) { QZ_.safety = true; return quizRender(), true; }
+    QZ_.i++; quizRender(); $("ov").scrollTop = 0; return true; }
+  // player
+  if (PL && t.closest("#ov")) {
+    const st = plSteps(), x = st[PL.s], y = $("ov").scrollTop, again = () => { plRender(); $("ov").scrollTop = y; };
+    if (d.pls==="ok") { PL.safe = false; plNext(); return true; }
+    if (d.plnext) { plNext(); return true; }
+    if (d.pln) { plNext(); return true; }
+    if (d.plb) { if (PL.safe) PL.safe = false; else PL.s = Math.max(0, PL.s-1); plRender(); return true; }
+    if (d.plq!==undefined) { plSet(PL.s, +d.plq); again(); return true; }
+    if (d.plm!==undefined) { const i = +d.plm; let v = plAns(PL.s)||[]; v = x.o[i]==="None of these" ? [i] : (v.includes(i) ? v.filter(z=>z!==i) : [...v.filter(z=>x.o[z]!=="None of these"), i]); plSet(PL.s, v); again(); return true; }
+    if (d.plp!==undefined) { const i = +d.plp, P2 = pgS().picks; let v = P2[x.save]||[]; v = v.includes(i) ? v.filter(z=>z!==i) : (x.n===1 ? [i] : v.length<x.n ? [...v, i] : v); P2[x.save] = v; save(); again(); return true; }
+    if (d.plr) { const [i,n] = d.plr.split("-").map(Number); const arr = x.save==="health" ? pgS().health : pgS().score.me; arr[i] = n; save(); again(); return true; }
+    if (d.plh) { const [i,n] = d.plh.split("-").map(Number); pgS().score.her[i] = n; save(); again(); return true; }
+    if (d.plt) { PL.tc = d.plt; const l = progById(PL.id).L[PL.i], L2 = {key:plKey(PL.id,PL.i)}; if (PL.tc==="try") saveTry(L2, l.tr, PL.tw); else dropTry(L2); again(); return true; }
+    if (d.plw!==undefined) { const l = progById(PL.id).L[PL.i], W = l.w || ["Tonight","Next time it comes up","This weekend"]; PL.tw = W[+d.plw]; saveTry({key:plKey(PL.id,PL.i)}, l.tr, PL.tw); again(); return true; }
+  }
   return false;
 }
 
@@ -3309,6 +3887,7 @@ document.addEventListener("input", e=>{
 
 document.addEventListener("click", e=>{
   const t = e.target.closest("button,a"); if (!t || !S || t.closest("#gate,#lock")) return;
+  if (progClick(t)) return;
   if (v3Click(t)) return;
   if (todayClick(t)) return;
   if (newClick(t)) return;
@@ -3463,7 +4042,7 @@ function autoPrompt(){
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready ? window.claude.hot.ready(d=>gate(()=>start(d&&d.track!==undefined?d:null))) : gate(()=>start(window.claude?.hot?.data));
 // Test hook (read-only access for automated checks)
-try { Object.defineProperty(window, "__rmd", {value:{get S(){return S;}, get tab(){return tab;}, FOUND, TRACKS, COURSES, EX, CHAL, chalIndex, normalize, openPzCourse, openDaily, pzSteps, get PZ(){return PZ;}}}); } catch(e) {}
+try { Object.defineProperty(window, "__rmd", {value:{get S(){return S;}, get tab(){return tab;}, get PROGRAMS(){return PROGRAMS;}, openPL:(a,b)=>openPL(a,b), plSteps:()=>plSteps(), get PL(){return PL;}, openQuiz:()=>openQuiz(), quizResult:(a)=>quizResult(a), FOUND, TRACKS, COURSES, EX, CHAL, chalIndex, normalize, openPzCourse, openDaily, pzSteps, get PZ(){return PZ;}}}); } catch(e) {}
 }
 </script>
 </body>
